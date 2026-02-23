@@ -25,7 +25,7 @@ class HobbiesSection extends StatelessWidget {
               WesalText(
                 l10n.hobbies_and_interests,
                 style: WesalTextStyles.header20Bold,
-                textColor: WesalTheme.of(context).colors.blackColor,
+                textColor: theme.colors.blackColor,
               ),
               BlocBuilder<ProfileBloc, ProfileState>(
                 buildWhen: (previous, current) =>
@@ -38,13 +38,24 @@ class HobbiesSection extends StatelessWidget {
                         context: context,
                         useSafeArea: true,
                         isScrollControlled: true,
-                        backgroundColor: theme.colors.whiteColor,
+                        backgroundColor: Colors.transparent,
                         builder: (innerContext) {
-                          return Padding(
-                            padding: const EdgeInsets.only(top: 14.0),
-                            child: BlocProvider.value(
-                              value: BlocProvider.of<ProfileBloc>(context),
-                              child: HobbiesSelectionWidget(
+                          return Container(
+                            decoration: BoxDecoration(
+                              color: theme.colors.whiteColor,
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(20),
+                                topRight: Radius.circular(20),
+                              ),
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                top: 14.0,
+                                bottom: MediaQuery.of(innerContext).viewInsets.bottom,
+                              ),
+                              child: BlocProvider.value(
+                                value: BlocProvider.of<ProfileBloc>(context),
+                                child: HobbiesSelectionWidget(
                                 hasBackButton: true,
                                 selectedHobbies: state.currentUser?.hobbies,
                                 onHobbyAdded: (hobby) {
@@ -59,7 +70,7 @@ class HobbiesSection extends StatelessWidget {
                                 },
                               ),
                             ),
-                          );
+                          ));
                         },
                       );
                     },

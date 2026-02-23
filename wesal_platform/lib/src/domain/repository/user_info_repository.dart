@@ -31,6 +31,7 @@ class UserInfoRepository {
               name: userInfo.name ?? "",
               avatar: userInfo.avatar ?? "",
               id: userId,
+              gender: userInfo.gender ?? "",
             ).toJson(),
           );
       await _firestore
@@ -51,7 +52,7 @@ class UserInfoRepository {
           .map((snapshot) {
             return snapshot.docs
                 .where((doc) => doc.id != userId)
-                .map((doc) => UserInfoModel.fromJson(doc.data()))
+                .map((doc) => UserInfoModel.fromFirestore(doc.data()))
                 .toList();
           });
       return stream;
@@ -89,7 +90,7 @@ class UserInfoRepository {
       final userInfo = await _firestore
           .collection(AppConstants.users)
           .doc(userId)
-          .get();
+          .get(const GetOptions(source: Source.server));
       return userInfo.exists;
     }, (error, stackTrace) => Exception(error.toString()));
   }
@@ -124,7 +125,7 @@ class UserInfoRepository {
             if (!snapshot.exists) {
               throw Exception("User document not found");
             }
-            return UserInfoModel.fromJson(snapshot.data() ?? {});
+            return UserInfoModel.fromFirestore(snapshot.data() ?? {});
           });
 
       return stream;
@@ -140,9 +141,42 @@ class UserInfoRepository {
       final userData = await _firestore
           .collection(AppConstants.userDetails)
           .doc(id)
-          .get();
+          .get(const GetOptions(source: Source.server));
 
       return UserDetailsInfoModel.fromJson(userData.data() ?? {});
+    }, (error, stackTrace) => Exception(error.toString()));
+  }
+
+  TaskEither<Exception, UserInfoModel> getUserInfoById(String id) {
+    return TaskEither.tryCatch(() async {
+      final userData = await _firestore
+          .collection(AppConstants.users)
+          .doc(id)
+          .get(const GetOptions(source: Source.server));
+      return UserInfoModel.fromFirestore(userData.data() ?? {});
+    }, (error, stackTrace) => Exception(error.toString()));
+  }
+
+  /// Deletes all user data from Firestore.
+  /// Returns a [TaskEither] containing either an [Exception] or [Unit].
+  TaskEither<Exception, Unit> deleteUserData() {
+    return TaskEither.tryCatch(() async {
+      final userId = _preferences.getValue(AppConstants.uid, "");
+      
+      if (userId.isEmpty) {
+        throw Exception("User ID not found");
+      }
+
+      // Delete user data from both collections
+      await Future.wait([
+        _firestore.collection(AppConstants.users).doc(userId).delete(),
+        _firestore.collection(AppConstants.userDetails).doc(userId).delete(),
+      ]);
+
+      // Delete user's images from storage (if any)
+      // Note: You might want to add image deletion logic here
+      
+      return unit;
     }, (error, stackTrace) => Exception(error.toString()));
   }
 }

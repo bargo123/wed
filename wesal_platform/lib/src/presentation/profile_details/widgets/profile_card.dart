@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:like_button/like_button.dart';
 import 'package:wesal/core/utils/age_calculater.dart';
+import 'package:wesal/l10n/gen/wesal_localization.gen.dart';
 import 'package:wesal/src/data/user_details_info_model.dart';
 import 'package:wesal/src/presentation/profile_details/bloc/profile_details_bloc.dart';
 import 'package:wesal/src/presentation/profile_details/widgets/profile_avatar.dart';
@@ -29,7 +30,7 @@ class ProfileCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: theme.colors.red3,
+        color: theme.colors.datingModePrimary,
         boxShadow: [
           BoxShadow(
             color: theme.colors.gray3.withValues(alpha: 0.5),
@@ -61,12 +62,13 @@ class ProfileCard extends StatelessWidget {
   }
 
   Widget _buildInfoRow(WesalThemeData theme, BuildContext context) {
+    final l10n = WesalLocalization.of(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ProfileInfoRow(
-          occupation: user?.accubation ?? "",
-          education: user?.education ?? "",
+          occupation: user?.accubation ?? l10n.not_specified,
+          education: user?.education ?? l10n.not_specified,
         ),
         _buildLikeButton(theme, context, id),
       ],
@@ -80,11 +82,9 @@ class ProfileCard extends StatelessWidget {
   ) {
     return LikeButton(
       onTap: (liked) async {
-        print('liked: $id');
         context.read<ProfileDetailsBloc>().add(
-          ProfileDetailsEvent.likeUser(id),
+          ProfileDetailsEvent.likeUser(id,(){}),
         );
-
         return !liked; // optimistic toggle; stream will correct if needed
       },
       size: 60,
@@ -92,7 +92,7 @@ class ProfileCard extends StatelessWidget {
       likeBuilder: (isLiked) => Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: theme.colors.styleRed,
+          color: theme.colors.datingModeThirdColor,
         ),
 
         child: Icon(

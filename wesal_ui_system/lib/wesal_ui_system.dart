@@ -16,6 +16,3 @@ export 'theme/wesal_theme.dart';
 //typography
 export 'typography/wesal_text.dart';
 export 'typography/text_style.dart';
-
-//toasts
-export 'toasts/toasts.dart';

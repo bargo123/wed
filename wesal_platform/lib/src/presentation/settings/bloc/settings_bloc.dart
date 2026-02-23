@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:wesal/src/data/user_info_model.dart';
 import 'package:wesal/src/domain/usecase/get_current_user_info_use_case.dart';
 import 'package:wesal/src/domain/usecase/signout_use_case.dart';
+import 'package:wesal/src/domain/usecase/delete_account_use_case.dart';
 
 part 'settings_event.dart';
 part 'settings_state.dart';
@@ -12,15 +13,19 @@ part 'settings_bloc.freezed.dart';
 class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
   final GetCurrentUserInfoUseCase _getCurrentUserInfoUseCase;
   final SignoutUseCase _signoutUseCase;
+  final DeleteAccountUseCase _deleteAccountUseCase;
 
   SettingsBloc({
     required GetCurrentUserInfoUseCase getCurrentUserInfoUseCase,
     required SignoutUseCase signoutUseCase,
+    required DeleteAccountUseCase deleteAccountUseCase,
   }) : _getCurrentUserInfoUseCase = getCurrentUserInfoUseCase,
        _signoutUseCase = signoutUseCase,
+       _deleteAccountUseCase = deleteAccountUseCase,
        super(const _SettingsState()) {
     on<_GetCurrentUserInfo>(_onGetCurrentUserInfo);
     on<_SignOut>(_onSignOut);
+    on<_DeleteAccount>(_onDeleteAccount);
     on<_EmitUserInfo>(_onEmitUserInfo);
   }
 
@@ -66,8 +71,20 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
       (l) {
         print("Something went wrong $l");
       },
-      (r) {
+      (r) async{
         event.onSignoutSuccess();
+      },
+    );
+  }
+
+  FutureOr<void> _onDeleteAccount(_DeleteAccount event, Emitter<SettingsState> emit) async {
+    final result = await _deleteAccountUseCase().run();
+    result.fold(
+      (authFailure) {
+        print("Failed to delete account: ${authFailure.message}");
+      },
+      (r) async {
+        event.onDeleteSuccess();
       },
     );
   }

@@ -45,7 +45,6 @@ class _NameDateGenderBottomSheetState extends State<NameDateGenderBottomSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = WesalLocalization.of(context);
-    print("Gender: ${GenderTranslations.getTranslation("en", widget.gender)} ");
     final List<String> genderOptions = GenderTranslations.getGenders();
     final theme = WesalTheme.of(context);
     return Padding(
@@ -106,7 +105,7 @@ class _NameDateGenderBottomSheetState extends State<NameDateGenderBottomSheet> {
             items: genderOptions.map((String gender) {
               return DropdownMenuItem<String>(
                 value: gender,
-                child: Text(GenderTranslations.getTranslation("en", gender)),
+                child: Text(GenderTranslations.getTranslation(l10n.localeName, gender)),
               );
             }).toList(),
             onChanged: (String? newValue) {

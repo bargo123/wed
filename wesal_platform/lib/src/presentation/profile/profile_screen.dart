@@ -8,6 +8,7 @@ import 'package:wesal/src/presentation/profile/widgets/about_me_section.dart';
 import 'package:wesal/src/presentation/profile/widgets/hobbies_section.dart';
 import 'package:wesal/src/presentation/profile/widgets/photos_section.dart';
 import 'package:wesal/src/presentation/profile/widgets/user_main_info.dart';
+import 'package:wesal/src/presentation/widgets/loading_indecator.dart';
 import 'package:wesal_ui_system/wesal_ui_system.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -32,7 +33,7 @@ class ProfileScreen extends StatelessWidget {
               previous.processState != current.processState,
           builder: (context, state) {
             return state.processState.map(
-              loading: (_) => const Center(child: CircularProgressIndicator()),
+              loading: (_) => const Center(child: LoadingIndecator()),
               success: (_) {
                 return SingleChildScrollView(
                   child: Column(

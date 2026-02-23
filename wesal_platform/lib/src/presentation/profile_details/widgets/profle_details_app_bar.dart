@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:wesal/l10n/gen/wesal_localization.gen.dart';
+import 'package:wesal/src/presentation/profile_details/widgets/block_user_dialog.dart';
 import 'package:wesal_ui_system/theme/wesal_theme.dart';
 import 'package:wesal_ui_system/typography/text_style.dart';
 import 'package:wesal_ui_system/typography/wesal_text.dart';
 
 class ProfileDetailsAppBar extends StatelessWidget
     implements PreferredSizeWidget {
-  const ProfileDetailsAppBar({super.key});
+  final String userId;
+  final String userName;
+
+  const ProfileDetailsAppBar({
+    super.key,
+    required this.userId,
+    required this.userName,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +29,42 @@ class ProfileDetailsAppBar extends StatelessWidget
       ),
       backgroundColor: theme.colors.whiteColor,
       actions: [
-        IconButton(
-          onPressed: () {},
+        PopupMenuButton<String>(
           icon: Icon(Icons.more_vert, color: theme.colors.gray1),
+          onSelected: (value) {
+            if (value == 'block') {
+              _showBlockUserDialog(context);
+            }
+          },
+          itemBuilder: (context) => [
+            PopupMenuItem<String>(
+              value: 'block',
+              child: Row(
+                children: [
+                  Icon(Icons.block, color: Colors.red),
+                  const SizedBox(width: 8),
+                  WesalText(
+                    l10n.block_user,
+                    style: WesalTextStyles.base16.copyWith(
+                      color: Colors.red,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ],
+    );
+  }
+
+  void _showBlockUserDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => BlockUserDialog(
+        userId: userId,
+        userName: userName,
+      ),
     );
   }
 

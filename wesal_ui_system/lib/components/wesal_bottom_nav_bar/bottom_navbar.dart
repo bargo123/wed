@@ -3,14 +3,14 @@ import 'package:wesal_ui_system/components/wesal_bottom_nav_bar/bottom_navbar_it
 import 'package:wesal_ui_system/wesal_ui_system.dart';
 
 class BottomNavbar extends StatefulWidget {
-  BottomNavbar({
-    Key? key,
+  const BottomNavbar({
+    super.key,
     required this.navItems,
     this.onNavBarCallBack,
     this.selectedColor = Colors.blue,
     this.unselectedColor = Colors.grey,
     this.initialIndex = 0,
-  }) : super(key: key);
+  });
 
   final List<BottomNavbarItems> navItems;
   final void Function(int index)? onNavBarCallBack;

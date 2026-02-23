@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wesal/src/di/di_init.dart';
 import 'package:wesal/src/presentation/settings/bloc/settings_bloc.dart';
 import 'package:wesal/src/presentation/settings/widgets/account_logout_and_deletion.dart';
 import 'package:wesal/src/presentation/settings/widgets/profile_section.dart';
 import 'package:wesal/src/presentation/settings/widgets/settings_section.dart';
+import 'package:wesal/src/presentation/widgets/loading_indecator.dart';
 import 'package:wesal_ui_system/theme/wesal_theme.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -30,7 +30,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               previous.processState != current.processState,
           builder: (context, state) {
             return state.processState.map(
-              loading: (_) => const Center(child: CircularProgressIndicator()),
+              loading: (_) => const Center(child: LoadingIndecator()),
               success: (_) {
                 return Padding(
                   padding: const EdgeInsets.only(top: 50),

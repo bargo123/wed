@@ -1,4 +1,3 @@
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:wesal_ui_system/wesal_ui_system.dart';
@@ -28,13 +27,11 @@ class UsersContainer extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Container(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: WesalUserAvatar(
-                userAvatar: userAvatar!,
-                userImage: userImage ?? "",
-              ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: WesalUserAvatar(
+              userAvatar: userAvatar!,
+              userImage: userImage ?? "",
             ),
           ),
           Align(

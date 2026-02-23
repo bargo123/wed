@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wesal/core/utils/toasts_manager.dart';
 import 'package:wesal/l10n/gen/wesal_localization.gen.dart';
+import 'package:wesal/src/di/di_init.dart';
 import 'package:wesal/src/presentation/navigation/routes_constants.dart';
 import 'package:wesal/src/presentation/singup/bloc/register_bloc.dart';
 import 'package:wesal_ui_system/wesal_ui_system.dart';
@@ -47,6 +49,39 @@ class EducationPage extends StatelessWidget {
             },
           ),
           Spacer(),
+             Center(
+            child: TextButton(
+              onPressed: () {
+                  diContainer<ToastsManager>().showLoadingToast(context);
+                  context.read<RegisterBloc>().add(
+                    RegisterEvent.skipEducation(),
+                  );
+                    context.read<RegisterBloc>().add(
+                      RegisterEvent.subimtUserInfo(
+                        onSuccess: () {
+                          diContainer<ToastsManager>().dismissLoadingToast(
+                            context,
+                          );
+
+                          Navigator.pushNamedAndRemoveUntil(context, RoutesConstants.navBar, (route) => false);
+                        },
+                        onFailure: () {
+                          diContainer<ToastsManager>().dismissLoadingToast(
+                            context,
+                          );
+                        },
+                      ),
+                    );
+              },
+              child: WesalText(
+                l10n.skip_for_now,
+                textColor: theme.colors.gray2,
+                style: WesalTextStyles.semiBold14,
+              ),
+            ),
+          ),
+
+          SizedBox(height: 12),
           BlocBuilder<RegisterBloc, RegisterState>(
             buildWhen: (previous, current) =>
                 previous.isEducationButtonEnabled !=
@@ -54,13 +89,24 @@ class EducationPage extends StatelessWidget {
             builder: (context, state) {
               return WesalButton(
                 buttonLabel: l10n.continue_text,
+                
                 labelColor: theme.colors.whiteColor,
                 buttonCallBack: () {
                   if (state.isEducationButtonEnabled) {
+                    diContainer<ToastsManager>().showLoadingToast(context);
                     context.read<RegisterBloc>().add(
                       RegisterEvent.subimtUserInfo(
                         onSuccess: () {
-                          Navigator.pushNamed(context, RoutesConstants.navBar);
+                          diContainer<ToastsManager>().dismissLoadingToast(
+                            context,
+                          );
+
+                          Navigator.pushNamedAndRemoveUntil(context, RoutesConstants.navBar, (route) => false);
+                        },
+                        onFailure: () {
+                          diContainer<ToastsManager>().dismissLoadingToast(
+                            context,
+                          );
                         },
                       ),
                     );

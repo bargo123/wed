@@ -55,13 +55,14 @@ extension RegisterEventPatterns on RegisterEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _NextStep value)?  nextStep,TResult Function( _PreviousStep value)?  previousStep,TResult Function( _NameChanged value)?  nameChanged,TResult Function( _DateOfBirthChanged value)?  dateOfBirthChanged,TResult Function( _GenderChanged value)?  genderChanged,TResult Function( _AddImage value)?  addImage,TResult Function( _RemoveImage value)?  removeImage,TResult Function( _SetMainImage value)?  setMainImage,TResult Function( _ShouldSkipAddingImage value)?  shouldSkipAddingImage,TResult Function( _AddAvatar value)?  addAvatar,TResult Function( _AddHobby value)?  addHobby,TResult Function( _RemoveHobby value)?  removeHobby,TResult Function( _EnterEducation value)?  enterEducation,TResult Function( _EnterAccubation value)?  enterAccubation,TResult Function( _SubmitUserInfo value)?  subimtUserInfo,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _NextStep value)?  nextStep,TResult Function( _PreviousStep value)?  previousStep,TResult Function( _NameChanged value)?  nameChanged,TResult Function( _PrePopulateAppleData value)?  prePopulateAppleData,TResult Function( _DateOfBirthChanged value)?  dateOfBirthChanged,TResult Function( _GenderChanged value)?  genderChanged,TResult Function( _AddImage value)?  addImage,TResult Function( _RemoveImage value)?  removeImage,TResult Function( _SetMainImage value)?  setMainImage,TResult Function( _ShouldSkipAddingImage value)?  shouldSkipAddingImage,TResult Function( _AddAvatar value)?  addAvatar,TResult Function( _AddHobby value)?  addHobby,TResult Function( _RemoveHobby value)?  removeHobby,TResult Function( _EnterEducation value)?  enterEducation,TResult Function( _EnterAccubation value)?  enterAccubation,TResult Function( _SkipEducation value)?  skipEducation,TResult Function( _SubmitUserInfo value)?  subimtUserInfo,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _NextStep() when nextStep != null:
 return nextStep(_that);case _PreviousStep() when previousStep != null:
 return previousStep(_that);case _NameChanged() when nameChanged != null:
-return nameChanged(_that);case _DateOfBirthChanged() when dateOfBirthChanged != null:
+return nameChanged(_that);case _PrePopulateAppleData() when prePopulateAppleData != null:
+return prePopulateAppleData(_that);case _DateOfBirthChanged() when dateOfBirthChanged != null:
 return dateOfBirthChanged(_that);case _GenderChanged() when genderChanged != null:
 return genderChanged(_that);case _AddImage() when addImage != null:
 return addImage(_that);case _RemoveImage() when removeImage != null:
@@ -72,7 +73,8 @@ return addAvatar(_that);case _AddHobby() when addHobby != null:
 return addHobby(_that);case _RemoveHobby() when removeHobby != null:
 return removeHobby(_that);case _EnterEducation() when enterEducation != null:
 return enterEducation(_that);case _EnterAccubation() when enterAccubation != null:
-return enterAccubation(_that);case _SubmitUserInfo() when subimtUserInfo != null:
+return enterAccubation(_that);case _SkipEducation() when skipEducation != null:
+return skipEducation(_that);case _SubmitUserInfo() when subimtUserInfo != null:
 return subimtUserInfo(_that);case _:
   return orElse();
 
@@ -91,13 +93,14 @@ return subimtUserInfo(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _NextStep value)  nextStep,required TResult Function( _PreviousStep value)  previousStep,required TResult Function( _NameChanged value)  nameChanged,required TResult Function( _DateOfBirthChanged value)  dateOfBirthChanged,required TResult Function( _GenderChanged value)  genderChanged,required TResult Function( _AddImage value)  addImage,required TResult Function( _RemoveImage value)  removeImage,required TResult Function( _SetMainImage value)  setMainImage,required TResult Function( _ShouldSkipAddingImage value)  shouldSkipAddingImage,required TResult Function( _AddAvatar value)  addAvatar,required TResult Function( _AddHobby value)  addHobby,required TResult Function( _RemoveHobby value)  removeHobby,required TResult Function( _EnterEducation value)  enterEducation,required TResult Function( _EnterAccubation value)  enterAccubation,required TResult Function( _SubmitUserInfo value)  subimtUserInfo,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _NextStep value)  nextStep,required TResult Function( _PreviousStep value)  previousStep,required TResult Function( _NameChanged value)  nameChanged,required TResult Function( _PrePopulateAppleData value)  prePopulateAppleData,required TResult Function( _DateOfBirthChanged value)  dateOfBirthChanged,required TResult Function( _GenderChanged value)  genderChanged,required TResult Function( _AddImage value)  addImage,required TResult Function( _RemoveImage value)  removeImage,required TResult Function( _SetMainImage value)  setMainImage,required TResult Function( _ShouldSkipAddingImage value)  shouldSkipAddingImage,required TResult Function( _AddAvatar value)  addAvatar,required TResult Function( _AddHobby value)  addHobby,required TResult Function( _RemoveHobby value)  removeHobby,required TResult Function( _EnterEducation value)  enterEducation,required TResult Function( _EnterAccubation value)  enterAccubation,required TResult Function( _SkipEducation value)  skipEducation,required TResult Function( _SubmitUserInfo value)  subimtUserInfo,}){
 final _that = this;
 switch (_that) {
 case _NextStep():
 return nextStep(_that);case _PreviousStep():
 return previousStep(_that);case _NameChanged():
-return nameChanged(_that);case _DateOfBirthChanged():
+return nameChanged(_that);case _PrePopulateAppleData():
+return prePopulateAppleData(_that);case _DateOfBirthChanged():
 return dateOfBirthChanged(_that);case _GenderChanged():
 return genderChanged(_that);case _AddImage():
 return addImage(_that);case _RemoveImage():
@@ -108,7 +111,8 @@ return addAvatar(_that);case _AddHobby():
 return addHobby(_that);case _RemoveHobby():
 return removeHobby(_that);case _EnterEducation():
 return enterEducation(_that);case _EnterAccubation():
-return enterAccubation(_that);case _SubmitUserInfo():
+return enterAccubation(_that);case _SkipEducation():
+return skipEducation(_that);case _SubmitUserInfo():
 return subimtUserInfo(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -126,13 +130,14 @@ return subimtUserInfo(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _NextStep value)?  nextStep,TResult? Function( _PreviousStep value)?  previousStep,TResult? Function( _NameChanged value)?  nameChanged,TResult? Function( _DateOfBirthChanged value)?  dateOfBirthChanged,TResult? Function( _GenderChanged value)?  genderChanged,TResult? Function( _AddImage value)?  addImage,TResult? Function( _RemoveImage value)?  removeImage,TResult? Function( _SetMainImage value)?  setMainImage,TResult? Function( _ShouldSkipAddingImage value)?  shouldSkipAddingImage,TResult? Function( _AddAvatar value)?  addAvatar,TResult? Function( _AddHobby value)?  addHobby,TResult? Function( _RemoveHobby value)?  removeHobby,TResult? Function( _EnterEducation value)?  enterEducation,TResult? Function( _EnterAccubation value)?  enterAccubation,TResult? Function( _SubmitUserInfo value)?  subimtUserInfo,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _NextStep value)?  nextStep,TResult? Function( _PreviousStep value)?  previousStep,TResult? Function( _NameChanged value)?  nameChanged,TResult? Function( _PrePopulateAppleData value)?  prePopulateAppleData,TResult? Function( _DateOfBirthChanged value)?  dateOfBirthChanged,TResult? Function( _GenderChanged value)?  genderChanged,TResult? Function( _AddImage value)?  addImage,TResult? Function( _RemoveImage value)?  removeImage,TResult? Function( _SetMainImage value)?  setMainImage,TResult? Function( _ShouldSkipAddingImage value)?  shouldSkipAddingImage,TResult? Function( _AddAvatar value)?  addAvatar,TResult? Function( _AddHobby value)?  addHobby,TResult? Function( _RemoveHobby value)?  removeHobby,TResult? Function( _EnterEducation value)?  enterEducation,TResult? Function( _EnterAccubation value)?  enterAccubation,TResult? Function( _SkipEducation value)?  skipEducation,TResult? Function( _SubmitUserInfo value)?  subimtUserInfo,}){
 final _that = this;
 switch (_that) {
 case _NextStep() when nextStep != null:
 return nextStep(_that);case _PreviousStep() when previousStep != null:
 return previousStep(_that);case _NameChanged() when nameChanged != null:
-return nameChanged(_that);case _DateOfBirthChanged() when dateOfBirthChanged != null:
+return nameChanged(_that);case _PrePopulateAppleData() when prePopulateAppleData != null:
+return prePopulateAppleData(_that);case _DateOfBirthChanged() when dateOfBirthChanged != null:
 return dateOfBirthChanged(_that);case _GenderChanged() when genderChanged != null:
 return genderChanged(_that);case _AddImage() when addImage != null:
 return addImage(_that);case _RemoveImage() when removeImage != null:
@@ -143,7 +148,8 @@ return addAvatar(_that);case _AddHobby() when addHobby != null:
 return addHobby(_that);case _RemoveHobby() when removeHobby != null:
 return removeHobby(_that);case _EnterEducation() when enterEducation != null:
 return enterEducation(_that);case _EnterAccubation() when enterAccubation != null:
-return enterAccubation(_that);case _SubmitUserInfo() when subimtUserInfo != null:
+return enterAccubation(_that);case _SkipEducation() when skipEducation != null:
+return skipEducation(_that);case _SubmitUserInfo() when subimtUserInfo != null:
 return subimtUserInfo(_that);case _:
   return null;
 
@@ -161,12 +167,13 @@ return subimtUserInfo(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  nextStep,TResult Function()?  previousStep,TResult Function( String name)?  nameChanged,TResult Function( String dateOfBirth)?  dateOfBirthChanged,TResult Function( String gender)?  genderChanged,TResult Function( File image)?  addImage,TResult Function( File image)?  removeImage,TResult Function( File image)?  setMainImage,TResult Function( bool shouldSkip)?  shouldSkipAddingImage,TResult Function( String avatar)?  addAvatar,TResult Function( String hobby)?  addHobby,TResult Function( String hobby)?  removeHobby,TResult Function( String education)?  enterEducation,TResult Function( String accubation)?  enterAccubation,TResult Function( void Function() onSuccess)?  subimtUserInfo,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  nextStep,TResult Function()?  previousStep,TResult Function( String name)?  nameChanged,TResult Function( Map<String, String?> appleData)?  prePopulateAppleData,TResult Function( String dateOfBirth)?  dateOfBirthChanged,TResult Function( String gender)?  genderChanged,TResult Function( File image)?  addImage,TResult Function( File image)?  removeImage,TResult Function( File image)?  setMainImage,TResult Function( bool shouldSkip)?  shouldSkipAddingImage,TResult Function( String avatar)?  addAvatar,TResult Function( String hobby)?  addHobby,TResult Function( String hobby)?  removeHobby,TResult Function( String education)?  enterEducation,TResult Function( String accubation)?  enterAccubation,TResult Function()?  skipEducation,TResult Function( void Function() onSuccess,  void Function() onFailure)?  subimtUserInfo,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NextStep() when nextStep != null:
 return nextStep();case _PreviousStep() when previousStep != null:
 return previousStep();case _NameChanged() when nameChanged != null:
-return nameChanged(_that.name);case _DateOfBirthChanged() when dateOfBirthChanged != null:
+return nameChanged(_that.name);case _PrePopulateAppleData() when prePopulateAppleData != null:
+return prePopulateAppleData(_that.appleData);case _DateOfBirthChanged() when dateOfBirthChanged != null:
 return dateOfBirthChanged(_that.dateOfBirth);case _GenderChanged() when genderChanged != null:
 return genderChanged(_that.gender);case _AddImage() when addImage != null:
 return addImage(_that.image);case _RemoveImage() when removeImage != null:
@@ -177,8 +184,9 @@ return addAvatar(_that.avatar);case _AddHobby() when addHobby != null:
 return addHobby(_that.hobby);case _RemoveHobby() when removeHobby != null:
 return removeHobby(_that.hobby);case _EnterEducation() when enterEducation != null:
 return enterEducation(_that.education);case _EnterAccubation() when enterAccubation != null:
-return enterAccubation(_that.accubation);case _SubmitUserInfo() when subimtUserInfo != null:
-return subimtUserInfo(_that.onSuccess);case _:
+return enterAccubation(_that.accubation);case _SkipEducation() when skipEducation != null:
+return skipEducation();case _SubmitUserInfo() when subimtUserInfo != null:
+return subimtUserInfo(_that.onSuccess,_that.onFailure);case _:
   return orElse();
 
 }
@@ -196,12 +204,13 @@ return subimtUserInfo(_that.onSuccess);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  nextStep,required TResult Function()  previousStep,required TResult Function( String name)  nameChanged,required TResult Function( String dateOfBirth)  dateOfBirthChanged,required TResult Function( String gender)  genderChanged,required TResult Function( File image)  addImage,required TResult Function( File image)  removeImage,required TResult Function( File image)  setMainImage,required TResult Function( bool shouldSkip)  shouldSkipAddingImage,required TResult Function( String avatar)  addAvatar,required TResult Function( String hobby)  addHobby,required TResult Function( String hobby)  removeHobby,required TResult Function( String education)  enterEducation,required TResult Function( String accubation)  enterAccubation,required TResult Function( void Function() onSuccess)  subimtUserInfo,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  nextStep,required TResult Function()  previousStep,required TResult Function( String name)  nameChanged,required TResult Function( Map<String, String?> appleData)  prePopulateAppleData,required TResult Function( String dateOfBirth)  dateOfBirthChanged,required TResult Function( String gender)  genderChanged,required TResult Function( File image)  addImage,required TResult Function( File image)  removeImage,required TResult Function( File image)  setMainImage,required TResult Function( bool shouldSkip)  shouldSkipAddingImage,required TResult Function( String avatar)  addAvatar,required TResult Function( String hobby)  addHobby,required TResult Function( String hobby)  removeHobby,required TResult Function( String education)  enterEducation,required TResult Function( String accubation)  enterAccubation,required TResult Function()  skipEducation,required TResult Function( void Function() onSuccess,  void Function() onFailure)  subimtUserInfo,}) {final _that = this;
 switch (_that) {
 case _NextStep():
 return nextStep();case _PreviousStep():
 return previousStep();case _NameChanged():
-return nameChanged(_that.name);case _DateOfBirthChanged():
+return nameChanged(_that.name);case _PrePopulateAppleData():
+return prePopulateAppleData(_that.appleData);case _DateOfBirthChanged():
 return dateOfBirthChanged(_that.dateOfBirth);case _GenderChanged():
 return genderChanged(_that.gender);case _AddImage():
 return addImage(_that.image);case _RemoveImage():
@@ -212,8 +221,9 @@ return addAvatar(_that.avatar);case _AddHobby():
 return addHobby(_that.hobby);case _RemoveHobby():
 return removeHobby(_that.hobby);case _EnterEducation():
 return enterEducation(_that.education);case _EnterAccubation():
-return enterAccubation(_that.accubation);case _SubmitUserInfo():
-return subimtUserInfo(_that.onSuccess);case _:
+return enterAccubation(_that.accubation);case _SkipEducation():
+return skipEducation();case _SubmitUserInfo():
+return subimtUserInfo(_that.onSuccess,_that.onFailure);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -230,12 +240,13 @@ return subimtUserInfo(_that.onSuccess);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  nextStep,TResult? Function()?  previousStep,TResult? Function( String name)?  nameChanged,TResult? Function( String dateOfBirth)?  dateOfBirthChanged,TResult? Function( String gender)?  genderChanged,TResult? Function( File image)?  addImage,TResult? Function( File image)?  removeImage,TResult? Function( File image)?  setMainImage,TResult? Function( bool shouldSkip)?  shouldSkipAddingImage,TResult? Function( String avatar)?  addAvatar,TResult? Function( String hobby)?  addHobby,TResult? Function( String hobby)?  removeHobby,TResult? Function( String education)?  enterEducation,TResult? Function( String accubation)?  enterAccubation,TResult? Function( void Function() onSuccess)?  subimtUserInfo,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  nextStep,TResult? Function()?  previousStep,TResult? Function( String name)?  nameChanged,TResult? Function( Map<String, String?> appleData)?  prePopulateAppleData,TResult? Function( String dateOfBirth)?  dateOfBirthChanged,TResult? Function( String gender)?  genderChanged,TResult? Function( File image)?  addImage,TResult? Function( File image)?  removeImage,TResult? Function( File image)?  setMainImage,TResult? Function( bool shouldSkip)?  shouldSkipAddingImage,TResult? Function( String avatar)?  addAvatar,TResult? Function( String hobby)?  addHobby,TResult? Function( String hobby)?  removeHobby,TResult? Function( String education)?  enterEducation,TResult? Function( String accubation)?  enterAccubation,TResult? Function()?  skipEducation,TResult? Function( void Function() onSuccess,  void Function() onFailure)?  subimtUserInfo,}) {final _that = this;
 switch (_that) {
 case _NextStep() when nextStep != null:
 return nextStep();case _PreviousStep() when previousStep != null:
 return previousStep();case _NameChanged() when nameChanged != null:
-return nameChanged(_that.name);case _DateOfBirthChanged() when dateOfBirthChanged != null:
+return nameChanged(_that.name);case _PrePopulateAppleData() when prePopulateAppleData != null:
+return prePopulateAppleData(_that.appleData);case _DateOfBirthChanged() when dateOfBirthChanged != null:
 return dateOfBirthChanged(_that.dateOfBirth);case _GenderChanged() when genderChanged != null:
 return genderChanged(_that.gender);case _AddImage() when addImage != null:
 return addImage(_that.image);case _RemoveImage() when removeImage != null:
@@ -246,8 +257,9 @@ return addAvatar(_that.avatar);case _AddHobby() when addHobby != null:
 return addHobby(_that.hobby);case _RemoveHobby() when removeHobby != null:
 return removeHobby(_that.hobby);case _EnterEducation() when enterEducation != null:
 return enterEducation(_that.education);case _EnterAccubation() when enterAccubation != null:
-return enterAccubation(_that.accubation);case _SubmitUserInfo() when subimtUserInfo != null:
-return subimtUserInfo(_that.onSuccess);case _:
+return enterAccubation(_that.accubation);case _SkipEducation() when skipEducation != null:
+return skipEducation();case _SubmitUserInfo() when subimtUserInfo != null:
+return subimtUserInfo(_that.onSuccess,_that.onFailure);case _:
   return null;
 
 }
@@ -379,6 +391,78 @@ class __$NameChangedCopyWithImpl<$Res>
   return _then(_NameChanged(
 null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _PrePopulateAppleData implements RegisterEvent {
+  const _PrePopulateAppleData(final  Map<String, String?> appleData): _appleData = appleData;
+  
+
+ final  Map<String, String?> _appleData;
+ Map<String, String?> get appleData {
+  if (_appleData is EqualUnmodifiableMapView) return _appleData;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_appleData);
+}
+
+
+/// Create a copy of RegisterEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PrePopulateAppleDataCopyWith<_PrePopulateAppleData> get copyWith => __$PrePopulateAppleDataCopyWithImpl<_PrePopulateAppleData>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrePopulateAppleData&&const DeepCollectionEquality().equals(other._appleData, _appleData));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_appleData));
+
+@override
+String toString() {
+  return 'RegisterEvent.prePopulateAppleData(appleData: $appleData)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PrePopulateAppleDataCopyWith<$Res> implements $RegisterEventCopyWith<$Res> {
+  factory _$PrePopulateAppleDataCopyWith(_PrePopulateAppleData value, $Res Function(_PrePopulateAppleData) _then) = __$PrePopulateAppleDataCopyWithImpl;
+@useResult
+$Res call({
+ Map<String, String?> appleData
+});
+
+
+
+
+}
+/// @nodoc
+class __$PrePopulateAppleDataCopyWithImpl<$Res>
+    implements _$PrePopulateAppleDataCopyWith<$Res> {
+  __$PrePopulateAppleDataCopyWithImpl(this._self, this._then);
+
+  final _PrePopulateAppleData _self;
+  final $Res Function(_PrePopulateAppleData) _then;
+
+/// Create a copy of RegisterEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? appleData = null,}) {
+  return _then(_PrePopulateAppleData(
+null == appleData ? _self._appleData : appleData // ignore: cast_nullable_to_non_nullable
+as Map<String, String?>,
   ));
 }
 
@@ -1114,11 +1198,44 @@ as String,
 /// @nodoc
 
 
+class _SkipEducation implements RegisterEvent {
+  const _SkipEducation();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SkipEducation);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'RegisterEvent.skipEducation()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
 class _SubmitUserInfo implements RegisterEvent {
-  const _SubmitUserInfo({required this.onSuccess});
+  const _SubmitUserInfo({required this.onSuccess, required this.onFailure});
   
 
  final  void Function() onSuccess;
+ final  void Function() onFailure;
 
 /// Create a copy of RegisterEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -1130,16 +1247,16 @@ _$SubmitUserInfoCopyWith<_SubmitUserInfo> get copyWith => __$SubmitUserInfoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitUserInfo&&(identical(other.onSuccess, onSuccess) || other.onSuccess == onSuccess));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitUserInfo&&(identical(other.onSuccess, onSuccess) || other.onSuccess == onSuccess)&&(identical(other.onFailure, onFailure) || other.onFailure == onFailure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,onSuccess);
+int get hashCode => Object.hash(runtimeType,onSuccess,onFailure);
 
 @override
 String toString() {
-  return 'RegisterEvent.subimtUserInfo(onSuccess: $onSuccess)';
+  return 'RegisterEvent.subimtUserInfo(onSuccess: $onSuccess, onFailure: $onFailure)';
 }
 
 
@@ -1150,7 +1267,7 @@ abstract mixin class _$SubmitUserInfoCopyWith<$Res> implements $RegisterEventCop
   factory _$SubmitUserInfoCopyWith(_SubmitUserInfo value, $Res Function(_SubmitUserInfo) _then) = __$SubmitUserInfoCopyWithImpl;
 @useResult
 $Res call({
- void Function() onSuccess
+ void Function() onSuccess, void Function() onFailure
 });
 
 
@@ -1167,9 +1284,10 @@ class __$SubmitUserInfoCopyWithImpl<$Res>
 
 /// Create a copy of RegisterEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? onSuccess = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? onSuccess = null,Object? onFailure = null,}) {
   return _then(_SubmitUserInfo(
 onSuccess: null == onSuccess ? _self.onSuccess : onSuccess // ignore: cast_nullable_to_non_nullable
+as void Function(),onFailure: null == onFailure ? _self.onFailure : onFailure // ignore: cast_nullable_to_non_nullable
 as void Function(),
   ));
 }

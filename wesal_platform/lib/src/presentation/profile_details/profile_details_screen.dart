@@ -22,10 +22,22 @@ class ProfileDetailsScreen extends StatelessWidget {
         create: (context) =>
             diContainer<ProfileDetailsBloc>()
               ..add(ProfileDetailsEvent.fetchUser(id)),
-        child: Scaffold(
-          appBar: const ProfileDetailsAppBar(),
-          backgroundColor: theme.colors.whiteColor,
-          body: SingleChildScrollView(child: ProfileDetailsBody(id: id)),
+        child: BlocBuilder<ProfileDetailsBloc, ProfileDetailsState>(
+          builder: (context, state) {
+            return Scaffold(
+              appBar: state.user != null 
+                  ? ProfileDetailsAppBar(
+                      userId: id,
+                      userName: state.user!.name ?? 'User',
+                    )
+                  : const ProfileDetailsAppBar(
+                      userId: '',
+                      userName: 'User',
+                    ),
+              backgroundColor: theme.colors.whiteColor,
+              body: ProfileDetailsBody(id: id),
+            );
+          },
         ),
       ),
     );

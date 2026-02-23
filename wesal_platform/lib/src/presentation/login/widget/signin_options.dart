@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wesal/core/utils/toasts_manager.dart';
 import 'package:wesal/gen/assets.gen.dart';
 import 'package:wesal/l10n/gen/wesal_localization.gen.dart';
+import 'package:wesal/src/di/di_init.dart';
 import 'package:wesal/src/presentation/login/bloc/login_bloc.dart';
 import 'package:wesal/src/presentation/login/widget/terms_and_privacy.dart';
 import 'package:wesal_ui_system/components/wesal_button.dart';
@@ -37,8 +39,11 @@ class SigninOptions extends StatelessWidget {
             builder: (builderContext, state) {
               return WesalButton(
                 buttonCallBack: () async {
+                  diContainer<ToastsManager>().showLoadingToast(context);
                   builderContext.read<LoginBloc>().add(
-                    const LoginEvent.googleSignin(),
+                    LoginEvent.googleSignin((){
+                      diContainer<ToastsManager>().dismissLoadingToast(context);
+                    }),
                   );
                 },
                 icon: Assets.images.googleIc.svg(height: 20),
@@ -50,14 +55,24 @@ class SigninOptions extends StatelessWidget {
             },
           ),
           const SizedBox(height: 10),
-          WesalButton(
-            icon: Assets.images.appleLogoWhite.svg(height: 20),
-            buttonLabel: localization.continue_apple,
-            buttonCallBack: () {
-              // Handle Apple signin
+          BlocBuilder<LoginBloc, LoginState>(
+            buildWhen: (previous, current) => false,
+            builder: (builderContext, state) {
+              return WesalButton(
+                buttonCallBack: () async {
+                  diContainer<ToastsManager>().showLoadingToast(context);
+                  builderContext.read<LoginBloc>().add(
+                    LoginEvent.appleSignin((){
+                      diContainer<ToastsManager>().dismissLoadingToast(context);
+                    }),
+                  );
+                },
+                icon: Assets.images.appleLogoWhite.svg(height: 20),
+                buttonLabel: localization.continue_apple,
+                buttonColor: theme.colors.blackColor,
+                labelColor: theme.colors.whiteColor,
+              );
             },
-            buttonColor: theme.colors.blackColor,
-            labelColor: theme.colors.whiteColor,
           ),
 
           const SizedBox(height: 50),

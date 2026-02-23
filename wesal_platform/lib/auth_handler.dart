@@ -14,6 +14,7 @@ class AuthHandler {
 
   Future<bool> canUserSignin() async {
     final token = _preferences.getValue(AppConstants.token, "");
+    print("token: $token");
     if (token.isNotEmpty) {
       final userId = _preferences.getValue(AppConstants.uid, "");
       final user = await _firestore.collection('users').doc(userId).get();

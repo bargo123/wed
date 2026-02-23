@@ -27,18 +27,29 @@ class UserMainInfo extends StatelessWidget {
               title:
                   "${state.currentUser!.name ?? "No Name"},${AgeCalculater.calculateAge(state.currentUser!.dateOfBirth!)}",
               subtitle: GenderTranslations.getTranslation(
-                "en",
+                l10n.localeName,
                 state.currentUser!.gender!,
               ),
               onTap: () {
                 showModalBottomSheet(
                   isScrollControlled: true,
-
                   context: builderContext,
-                  backgroundColor: theme.colors.whiteColor,
-                  builder: (innerContext) => BlocProvider.value(
-                    value: BlocProvider.of<ProfileBloc>(context),
-                    child: NameDateGenderBottomSheet(
+                  backgroundColor: Colors.transparent,
+                  builder: (innerContext) => Container(
+                    decoration: BoxDecoration(
+                      color: theme.colors.whiteColor,
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(20),
+                        topRight: Radius.circular(20),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        bottom: MediaQuery.of(context).viewInsets.bottom,
+                      ),
+                      child: BlocProvider.value(
+                        value: BlocProvider.of<ProfileBloc>(context),
+                        child: NameDateGenderBottomSheet(
                       name: state.currentUser!.name!,
                       dateOfBirth: state.currentUser!.dateOfBirth!,
                       gender: state.currentUser!.gender!,
@@ -68,6 +79,8 @@ class UserMainInfo extends StatelessWidget {
                                 ),
                               );
                           },
+                        ),
+                      ),
                     ),
                   ),
                 );
@@ -83,7 +96,7 @@ class UserMainInfo extends StatelessWidget {
             return ProfileSectionCard(
               title: l10n.job,
 
-              subtitle: state.currentUser?.accubation ?? "Not specified",
+              subtitle: state.currentUser?.accubation ?? WesalLocalization.of(context).not_specified,
               onTap: () {
                 showModalBottomSheet(
                   isScrollControlled: true,
@@ -111,7 +124,7 @@ class UserMainInfo extends StatelessWidget {
           builder: (builderContext, state) {
             return ProfileSectionCard(
               title: l10n.education,
-              subtitle: state.currentUser?.education ?? "Not specified",
+              subtitle: state.currentUser?.education ?? WesalLocalization.of(context).not_specified,
               onTap: () {
                 showModalBottomSheet(
                   isScrollControlled: true,

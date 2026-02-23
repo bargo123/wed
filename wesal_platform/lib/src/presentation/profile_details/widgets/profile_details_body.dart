@@ -5,6 +5,7 @@ import 'package:wesal/src/presentation/profile_details/widgets/profile_about_me_
 import 'package:wesal/src/presentation/profile_details/widgets/profile_card.dart';
 import 'package:wesal/src/presentation/profile_details/widgets/profile_hobbies_section.dart';
 import 'package:wesal/src/presentation/profile_details/widgets/profile_images.dart';
+import 'package:wesal/src/presentation/widgets/loading_indecator.dart';
 import 'package:wesal_ui_system/theme/wesal_theme.dart';
 import 'package:wesal_ui_system/theme/wesal_theme_data.dart';
 import 'package:wesal_ui_system/typography/text_style.dart';
@@ -21,8 +22,8 @@ class ProfileDetailsBody extends StatelessWidget {
     return BlocBuilder<ProfileDetailsBloc, ProfileDetailsState>(
       builder: (context, state) {
         return state.processState.map(
-          loading: (_) => const Center(child: CircularProgressIndicator()),
-          success: (s) => _buildSuccessContent(context, state, theme),
+          loading: (_) => const Center(child: LoadingIndecator()),
+          success: (s) => SingleChildScrollView(child: _buildSuccessContent(context, state, theme)),
           error: (e) => _buildErrorContent(e, theme),
         );
       },

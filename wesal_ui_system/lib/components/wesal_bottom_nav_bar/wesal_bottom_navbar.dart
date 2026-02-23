@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wesal_ui_system/components/wesal_bottom_nav_bar/bottom_navbar.dart';
 import 'package:wesal_ui_system/components/wesal_bottom_nav_bar/bottom_navbar_items.dart';
-import 'package:wesal_ui_system/components/wesal_bottom_nav_bar/wesal_bottom_navbar_items.dart';
 import 'package:wesal_ui_system/wesal_ui_system.dart';
 
 class WesalBottomNavbar extends StatelessWidget {

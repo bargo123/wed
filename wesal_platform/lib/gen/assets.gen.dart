@@ -1,3 +1,5 @@
+// dart format width=80
+
 /// GENERATED CODE - DO NOT MODIFY BY HAND
 /// *****************************************************
 ///  FlutterGen
@@ -5,7 +7,7 @@
 
 // coverage:ignore-file
 // ignore_for_file: type=lint
-// ignore_for_file: directives_ordering,unnecessary_import,implicit_dynamic_list_literal,deprecated_member_use
+// ignore_for_file: deprecated_member_use,directives_ordering,implicit_dynamic_list_literal,unnecessary_import
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -18,6 +20,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/Apple_logo_white.svg
   SvgGenImage get appleLogoWhite =>
       const SvgGenImage('assets/images/Apple_logo_white.svg');
+
+  /// File path: assets/images/app_icon.png
+  AssetGenImage get appIcon =>
+      const AssetGenImage('assets/images/app_icon.png');
+
+  /// File path: assets/images/app_launcher_icon.png
+  AssetGenImage get appLauncherIcon =>
+      const AssetGenImage('assets/images/app_launcher_icon.png');
 
   /// File path: assets/images/avatar1.jpg
   AssetGenImage get avatar1 => const AssetGenImage('assets/images/avatar1.jpg');
@@ -50,6 +60,10 @@ class $AssetsImagesGen {
   SvgGenImage get chatIcSelected =>
       const SvgGenImage('assets/images/chat_ic_selected.svg');
 
+  /// File path: assets/images/chat_ic_unselected.svg
+  SvgGenImage get chatIcUnselected =>
+      const SvgGenImage('assets/images/chat_ic_unselected.svg');
+
   /// File path: assets/images/facebook_ic.svg
   SvgGenImage get facebookIc =>
       const SvgGenImage('assets/images/facebook_ic.svg');
@@ -70,6 +84,10 @@ class $AssetsImagesGen {
   SvgGenImage get homeIcSelected =>
       const SvgGenImage('assets/images/home_ic_selected.svg');
 
+  /// File path: assets/images/launcher_icon_splash.jpeg
+  AssetGenImage get launcherIconSplash =>
+      const AssetGenImage('assets/images/launcher_icon_splash.jpeg');
+
   /// File path: assets/images/love_bg.png
   AssetGenImage get loveBg => const AssetGenImage('assets/images/love_bg.png');
 
@@ -88,6 +106,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/school.svg
   SvgGenImage get school => const SvgGenImage('assets/images/school.svg');
 
+  /// File path: assets/images/splash.png
+  AssetGenImage get splash => const AssetGenImage('assets/images/splash.png');
+
   /// File path: assets/images/upload_image.svg
   SvgGenImage get uploadImage =>
       const SvgGenImage('assets/images/upload_image.svg');
@@ -101,6 +122,8 @@ class $AssetsImagesGen {
   /// List of all assets
   List<dynamic> get values => [
     appleLogoWhite,
+    appIcon,
+    appLauncherIcon,
     avatar1,
     avatar2,
     avatar3,
@@ -111,17 +134,20 @@ class $AssetsImagesGen {
     camera,
     chatIc,
     chatIcSelected,
+    chatIcUnselected,
     facebookIc,
     filterIc,
     gallery,
     googleIc,
     homeIc,
     homeIcSelected,
+    launcherIconSplash,
     loveBg,
     noImagesIc,
     profileIc,
     profileIcSelected,
     school,
+    splash,
     uploadImage,
     wesalIc,
     workIc,
@@ -135,12 +161,18 @@ class Assets {
 }
 
 class AssetGenImage {
-  const AssetGenImage(this._assetName, {this.size, this.flavors = const {}});
+  const AssetGenImage(
+    this._assetName, {
+    this.size,
+    this.flavors = const {},
+    this.animation,
+  });
 
   final String _assetName;
 
   final Size? size;
   final Set<String> flavors;
+  final AssetGenImageAnimation? animation;
 
   Image image({
     Key? key,
@@ -204,6 +236,18 @@ class AssetGenImage {
   String get keyName => _assetName;
 }
 
+class AssetGenImageAnimation {
+  const AssetGenImageAnimation({
+    required this.isAnimation,
+    required this.duration,
+    required this.frames,
+  });
+
+  final bool isAnimation;
+  final Duration duration;
+  final int frames;
+}
+
 class SvgGenImage {
   const SvgGenImage(this._assetName, {this.size, this.flavors = const {}})
     : _isVecFormat = false;
@@ -230,6 +274,7 @@ class SvgGenImage {
     String? semanticsLabel,
     bool excludeFromSemantics = false,
     _svg.SvgTheme? theme,
+    _svg.ColorMapper? colorMapper,
     ColorFilter? colorFilter,
     Clip clipBehavior = Clip.hardEdge,
     @deprecated Color? color,
@@ -249,6 +294,7 @@ class SvgGenImage {
         assetBundle: bundle,
         packageName: package,
         theme: theme,
+        colorMapper: colorMapper,
       );
     }
     return _svg.SvgPicture(

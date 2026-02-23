@@ -3,9 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>122167097029-spib1flpnbneu1t8n3fr2471evdo10hd.apps.googleusercontent.com</string>
+	<string>122167097029-q215pnb8d9bmtgm47pkhehipmutbuu4r.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.122167097029-spib1flpnbneu1t8n3fr2471evdo10hd</string>
+	<string>com.googleusercontent.apps.122167097029-q215pnb8d9bmtgm47pkhehipmutbuu4r</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>122167097029-6in659p7gek4v9ccd4585ivle22j3l03.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyBPVaOX87hurAR6ijTHDwN_XkHwYzwyCuU</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.example.wesal</string>
+	<string>com.wedd.app</string>
 	<key>PROJECT_ID</key>
 	<string>wesal-9744f</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:122167097029:ios:5f5dc00fdf1e12c286e2ac</string>
+	<string>1:122167097029:ios:1bb250b3cf7f812c86e2ac</string>
 </dict>
 </plist>

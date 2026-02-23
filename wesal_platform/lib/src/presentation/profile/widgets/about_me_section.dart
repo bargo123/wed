@@ -17,7 +17,7 @@ class AboutMeSection extends StatefulWidget {
   final EdgeInsetsGeometry? padding;
 
   const AboutMeSection({
-    Key? key,
+    super.key,
     required this.items,
     this.initialVisibleItems = 5,
 
@@ -26,7 +26,7 @@ class AboutMeSection extends StatefulWidget {
     this.addTextStyle,
     this.iconColor,
     this.padding,
-  }) : super(key: key);
+  });
 
   @override
   State<AboutMeSection> createState() => _AboutMeSectionState();

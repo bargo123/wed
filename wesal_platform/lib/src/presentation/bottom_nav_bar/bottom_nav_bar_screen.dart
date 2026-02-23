@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:lazy_load_indexed_stack/lazy_load_indexed_stack.dart';
 import 'package:wesal/gen/assets.gen.dart';
 import 'package:wesal/src/presentation/home/home_screen.dart';
-import 'package:wesal/src/presentation/likes/likes_screen.dart';
+import 'package:wesal/src/presentation/likes_chats/likes_chats_screen.dart';
 import 'package:wesal/src/presentation/settings/settings_screen.dart';
-import 'package:wesal_ui_system/components/wesal_bottom_nav_bar/wesal_bottom_navbar.dart';
 import 'package:wesal_ui_system/wesal_ui_system.dart';
 
 class BottomNavBarScreen extends StatefulWidget {
@@ -35,7 +34,7 @@ class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
               navItems: [
                 WesalBottomNavBarItems(
                   selectedIcon: Assets.images.chatIcSelected.svg(),
-                  unselectedIcon: Assets.images.chatIc.svg(),
+                  unselectedIcon: Assets.images.chatIcUnselected.svg(),
                   title: "",
                 ),
 
@@ -67,7 +66,7 @@ class _TabContentWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return LazyLoadIndexedStack(
       index: tabIndex,
-      children: [LikesScreen(), HomeScreen(), SettingsScreen()],
+      children: [LikesChatsScreen(), HomeScreen(), SettingsScreen()],
     );
   }
 }

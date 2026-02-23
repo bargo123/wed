@@ -5,6 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:wesal/src/data/user_info_model.dart';
 import 'package:wesal/src/domain/usecase/get_incoming_likes_use_case.dart';
 import 'package:wesal/src/domain/usecase/like_user_use_case.dart';
+import 'package:wesal/src/domain/usecase/remove_like_use_case.dart' show RemoveLikeUseCase;
 
 part 'likes_event.dart';
 part 'likes_state.dart';
@@ -13,15 +14,17 @@ part 'likes_bloc.freezed.dart';
 class LikesBloc extends Bloc<LikesEvent, LikesState> {
   final GetIncomingLikesUseCase _getIncomingLikesUseCase;
   final LikeUserUseCase _likeUserUseCase;
+  final RemoveLikeUseCase _removeLikeUseCase;
 
   StreamSubscription<Map<bool, UserInfoModel>>? _subscription;
 
   LikesBloc({
     required GetIncomingLikesUseCase getIncomingLikesUseCase,
     required LikeUserUseCase likeUserUseCase,
+    required RemoveLikeUseCase removeLikeUseCase,
   }) : _getIncomingLikesUseCase = getIncomingLikesUseCase,
        _likeUserUseCase = likeUserUseCase,
-
+       _removeLikeUseCase = removeLikeUseCase,
        super(const LikesState()) {
     on<_Subscribe>(_onSubscribe);
     on<_LikeBack>(_onLikeBack);
@@ -40,9 +43,13 @@ class LikesBloc extends Bloc<LikesEvent, LikesState> {
         state.copyWith(processState: LikesProcessState.error(l.toString())),
       ),
       (stream) {
+        print("Im here");
         _subscription?.cancel();
         _subscription = stream.listen((value) {
-          add(LikesEvent.emitUsers(value));
+          print("Im here 2");
+          if (!isClosed) {
+            add(LikesEvent.emitUsers(value));
+          }
         });
       },
     );
@@ -55,13 +62,13 @@ class LikesBloc extends Bloc<LikesEvent, LikesState> {
         state.copyWith(processState: LikesProcessState.error(l.toString())),
       ),
       (r) {
-        // Optionally handle success, e.g., show a confirmation message
+        add(LikesEvent.subscribe());
       },
     );
   }
 
   FutureOr<void> _onRemove(_Remove event, Emitter<LikesState> emit) async {
-    final result = await _likeUserUseCase(event.userId).run();
+    final result = await _removeLikeUseCase(event.userId).run();
     result.fold(
       (l) => emit(
         state.copyWith(processState: LikesProcessState.error(l.toString())),
@@ -82,6 +89,7 @@ class LikesBloc extends Bloc<LikesEvent, LikesState> {
       );
     }
   }
+
 
   @override
   Future<void> close() {

@@ -63,6 +63,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '122167097029',
     projectId: 'wesal-9744f',
     storageBucket: 'wesal-9744f.firebasestorage.app',
-    iosBundleId: 'com.example.wesal',
+    iosBundleId: 'com.wedd.app',
   );
 }

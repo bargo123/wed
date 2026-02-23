@@ -55,12 +55,13 @@ extension SettingsEventPatterns on SettingsEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _GetCurrentUserInfo value)?  getCurrentUserInfo,TResult Function( _SignOut value)?  signOut,TResult Function( _EmitUserInfo value)?  emitUserInfo,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _GetCurrentUserInfo value)?  getCurrentUserInfo,TResult Function( _SignOut value)?  signOut,TResult Function( _DeleteAccount value)?  deleteAccount,TResult Function( _EmitUserInfo value)?  emitUserInfo,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _GetCurrentUserInfo() when getCurrentUserInfo != null:
 return getCurrentUserInfo(_that);case _SignOut() when signOut != null:
-return signOut(_that);case _EmitUserInfo() when emitUserInfo != null:
+return signOut(_that);case _DeleteAccount() when deleteAccount != null:
+return deleteAccount(_that);case _EmitUserInfo() when emitUserInfo != null:
 return emitUserInfo(_that);case _:
   return orElse();
 
@@ -79,12 +80,13 @@ return emitUserInfo(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _GetCurrentUserInfo value)  getCurrentUserInfo,required TResult Function( _SignOut value)  signOut,required TResult Function( _EmitUserInfo value)  emitUserInfo,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _GetCurrentUserInfo value)  getCurrentUserInfo,required TResult Function( _SignOut value)  signOut,required TResult Function( _DeleteAccount value)  deleteAccount,required TResult Function( _EmitUserInfo value)  emitUserInfo,}){
 final _that = this;
 switch (_that) {
 case _GetCurrentUserInfo():
 return getCurrentUserInfo(_that);case _SignOut():
-return signOut(_that);case _EmitUserInfo():
+return signOut(_that);case _DeleteAccount():
+return deleteAccount(_that);case _EmitUserInfo():
 return emitUserInfo(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -102,12 +104,13 @@ return emitUserInfo(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _GetCurrentUserInfo value)?  getCurrentUserInfo,TResult? Function( _SignOut value)?  signOut,TResult? Function( _EmitUserInfo value)?  emitUserInfo,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _GetCurrentUserInfo value)?  getCurrentUserInfo,TResult? Function( _SignOut value)?  signOut,TResult? Function( _DeleteAccount value)?  deleteAccount,TResult? Function( _EmitUserInfo value)?  emitUserInfo,}){
 final _that = this;
 switch (_that) {
 case _GetCurrentUserInfo() when getCurrentUserInfo != null:
 return getCurrentUserInfo(_that);case _SignOut() when signOut != null:
-return signOut(_that);case _EmitUserInfo() when emitUserInfo != null:
+return signOut(_that);case _DeleteAccount() when deleteAccount != null:
+return deleteAccount(_that);case _EmitUserInfo() when emitUserInfo != null:
 return emitUserInfo(_that);case _:
   return null;
 
@@ -125,11 +128,12 @@ return emitUserInfo(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  getCurrentUserInfo,TResult Function( void Function() onSignoutSuccess)?  signOut,TResult Function( UserInfoModel user)?  emitUserInfo,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  getCurrentUserInfo,TResult Function( void Function() onSignoutSuccess)?  signOut,TResult Function( void Function() onDeleteSuccess)?  deleteAccount,TResult Function( UserInfoModel user)?  emitUserInfo,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GetCurrentUserInfo() when getCurrentUserInfo != null:
 return getCurrentUserInfo();case _SignOut() when signOut != null:
-return signOut(_that.onSignoutSuccess);case _EmitUserInfo() when emitUserInfo != null:
+return signOut(_that.onSignoutSuccess);case _DeleteAccount() when deleteAccount != null:
+return deleteAccount(_that.onDeleteSuccess);case _EmitUserInfo() when emitUserInfo != null:
 return emitUserInfo(_that.user);case _:
   return orElse();
 
@@ -148,11 +152,12 @@ return emitUserInfo(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  getCurrentUserInfo,required TResult Function( void Function() onSignoutSuccess)  signOut,required TResult Function( UserInfoModel user)  emitUserInfo,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  getCurrentUserInfo,required TResult Function( void Function() onSignoutSuccess)  signOut,required TResult Function( void Function() onDeleteSuccess)  deleteAccount,required TResult Function( UserInfoModel user)  emitUserInfo,}) {final _that = this;
 switch (_that) {
 case _GetCurrentUserInfo():
 return getCurrentUserInfo();case _SignOut():
-return signOut(_that.onSignoutSuccess);case _EmitUserInfo():
+return signOut(_that.onSignoutSuccess);case _DeleteAccount():
+return deleteAccount(_that.onDeleteSuccess);case _EmitUserInfo():
 return emitUserInfo(_that.user);case _:
   throw StateError('Unexpected subclass');
 
@@ -170,11 +175,12 @@ return emitUserInfo(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  getCurrentUserInfo,TResult? Function( void Function() onSignoutSuccess)?  signOut,TResult? Function( UserInfoModel user)?  emitUserInfo,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  getCurrentUserInfo,TResult? Function( void Function() onSignoutSuccess)?  signOut,TResult? Function( void Function() onDeleteSuccess)?  deleteAccount,TResult? Function( UserInfoModel user)?  emitUserInfo,}) {final _that = this;
 switch (_that) {
 case _GetCurrentUserInfo() when getCurrentUserInfo != null:
 return getCurrentUserInfo();case _SignOut() when signOut != null:
-return signOut(_that.onSignoutSuccess);case _EmitUserInfo() when emitUserInfo != null:
+return signOut(_that.onSignoutSuccess);case _DeleteAccount() when deleteAccount != null:
+return deleteAccount(_that.onDeleteSuccess);case _EmitUserInfo() when emitUserInfo != null:
 return emitUserInfo(_that.user);case _:
   return null;
 
@@ -274,6 +280,72 @@ class __$SignOutCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? onSignoutSuccess = null,}) {
   return _then(_SignOut(
 onSignoutSuccess: null == onSignoutSuccess ? _self.onSignoutSuccess : onSignoutSuccess // ignore: cast_nullable_to_non_nullable
+as void Function(),
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _DeleteAccount implements SettingsEvent {
+  const _DeleteAccount({required this.onDeleteSuccess});
+  
+
+ final  void Function() onDeleteSuccess;
+
+/// Create a copy of SettingsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DeleteAccountCopyWith<_DeleteAccount> get copyWith => __$DeleteAccountCopyWithImpl<_DeleteAccount>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeleteAccount&&(identical(other.onDeleteSuccess, onDeleteSuccess) || other.onDeleteSuccess == onDeleteSuccess));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,onDeleteSuccess);
+
+@override
+String toString() {
+  return 'SettingsEvent.deleteAccount(onDeleteSuccess: $onDeleteSuccess)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DeleteAccountCopyWith<$Res> implements $SettingsEventCopyWith<$Res> {
+  factory _$DeleteAccountCopyWith(_DeleteAccount value, $Res Function(_DeleteAccount) _then) = __$DeleteAccountCopyWithImpl;
+@useResult
+$Res call({
+ void Function() onDeleteSuccess
+});
+
+
+
+
+}
+/// @nodoc
+class __$DeleteAccountCopyWithImpl<$Res>
+    implements _$DeleteAccountCopyWith<$Res> {
+  __$DeleteAccountCopyWithImpl(this._self, this._then);
+
+  final _DeleteAccount _self;
+  final $Res Function(_DeleteAccount) _then;
+
+/// Create a copy of SettingsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? onDeleteSuccess = null,}) {
+  return _then(_DeleteAccount(
+onDeleteSuccess: null == onDeleteSuccess ? _self.onDeleteSuccess : onDeleteSuccess // ignore: cast_nullable_to_non_nullable
 as void Function(),
   ));
 }

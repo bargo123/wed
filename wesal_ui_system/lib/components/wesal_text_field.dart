@@ -22,7 +22,7 @@ class WesalTextField extends StatefulWidget {
 
   final Function(String text)? onChange;
 
-  const WesalTextField({
+  const WesalTextField({super.key, 
     this.controller,
     this.focusNode,
     required this.hintText,

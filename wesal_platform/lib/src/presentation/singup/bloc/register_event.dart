@@ -5,6 +5,7 @@ class RegisterEvent with _$RegisterEvent {
   const factory RegisterEvent.nextStep() = _NextStep;
   const factory RegisterEvent.previousStep() = _PreviousStep;
   const factory RegisterEvent.nameChanged(String name) = _NameChanged;
+  const factory RegisterEvent.prePopulateAppleData(Map<String, String?> appleData) = _PrePopulateAppleData;
   const factory RegisterEvent.dateOfBirthChanged(String dateOfBirth) =
       _DateOfBirthChanged;
   const factory RegisterEvent.genderChanged(String gender) = _GenderChanged;
@@ -22,7 +23,10 @@ class RegisterEvent with _$RegisterEvent {
   const factory RegisterEvent.enterAccubation(String accubation) =
       _EnterAccubation;
 
+  const factory RegisterEvent.skipEducation() = _SkipEducation;
+
   const factory RegisterEvent.subimtUserInfo({
     required void Function() onSuccess,
+    required void Function() onFailure,
   }) = _SubmitUserInfo;
 }

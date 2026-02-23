@@ -6,6 +6,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:wesal/src/data/user_details_info_model.dart';
 import 'package:wesal/src/domain/usecase/deleted_images_use_case.dart';
 import 'package:wesal/src/domain/usecase/get_current_user_details_use_case.dart';
+import 'package:wesal/src/domain/usecase/remove_like_use_case.dart';
 import 'package:wesal/src/domain/usecase/update_user_value_by_key_use_case.dart';
 import 'package:wesal/src/domain/usecase/upload_images_use_case.dart';
 
@@ -18,17 +19,19 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final UpdateUserValueByKeyUseCase _updateUserValueByKeyUseCase;
   final UploadImagesUseCase _uploadImagesUseCase;
   final GetCurrentUserDetailsUseCase _getCurrentUserDetailsUseCase;
+  final RemoveLikeUseCase _removeLikeUseCase;
 
   ProfileBloc({
     required DeleteImagesUseCase deleteImagesUseCase,
     required UpdateUserValueByKeyUseCase updateUserValueByKeyUseCase,
     required UploadImagesUseCase uploadImagesUseCase,
     required GetCurrentUserDetailsUseCase getCurrentUserDetailsUseCase,
+    required RemoveLikeUseCase removeLikeUseCase,
   }) : _deletedImagesUseCase = deleteImagesUseCase,
        _updateUserValueByKeyUseCase = updateUserValueByKeyUseCase,
        _uploadImagesUseCase = uploadImagesUseCase,
        _getCurrentUserDetailsUseCase = getCurrentUserDetailsUseCase,
-
+       _removeLikeUseCase = removeLikeUseCase,
        super(const ProfileState()) {
     on<_GetCurrentUserInfo>(_onGetCurrentUserInfo);
     on<_DeletePhoto>(_onDeletePhoto);

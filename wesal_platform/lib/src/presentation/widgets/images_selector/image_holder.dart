@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:wesal/l10n/gen/wesal_localization.gen.dart';
 import 'package:wesal/src/presentation/widgets/images_selector/image_selector_bottom_sheet.dart';
 
 import 'package:wesal_ui_system/wesal_ui_system.dart';
@@ -113,27 +114,41 @@ class _ImageHolderState extends State<ImageHolder> {
             ),
           ],
         ),
-        child: image != null || widget.urlImage != null
-            ? widget.isFromNetwork
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: Image.network(
-                        widget.urlImage!,
-                        width: 105,
-                        height: 105,
-                        fit: BoxFit.cover,
-                      ),
-                    )
-                  : ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: Image.file(
-                        image!,
-                        width: 105,
-                        height: 105,
-                        fit: BoxFit.cover,
-                      ),
-                    )
-            : Column(
+        child: image != null
+            ? ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.file(
+                  image!,
+                  width: 105,
+                  height: 105,
+                  fit: BoxFit.cover,
+                ),
+              )
+            : widget.urlImage != null && 
+              widget.urlImage!.isNotEmpty && 
+              Uri.tryParse(widget.urlImage!)?.hasAbsolutePath == true
+                ? ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: Image.network(
+                      widget.urlImage!,
+                      width: 105,
+                      height: 105,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          width: 105,
+                          height: 105,
+                          color: theme.colors.gray5,
+                          child: Icon(
+                            Icons.error_outline,
+                            color: theme.colors.redColor,
+                            size: 32,
+                          ),
+                        );
+                      },
+                    ),
+                  )
+                : Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.upload, size: 30, color: theme.colors.gray3),
@@ -149,7 +164,7 @@ class _ImageHolderState extends State<ImageHolder> {
                       height: 30,
                       child: Center(
                         child: WesalText(
-                          "Add image",
+                          WesalLocalization.of(context).add_image,
                           textColor: theme.colors.whiteColor,
                           style: WesalTextStyles.smallText12,
                         ),

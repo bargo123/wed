@@ -1,19 +1,100 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:wesal/l10n/gen/wesal_localization.gen.dart';
 import 'package:wesal_ui_system/wesal_ui_system.dart';
 
 class TermsAndPrivacy extends StatelessWidget {
   const TermsAndPrivacy({super.key});
 
-  void _handleTermsTap() {
-    // Handle Terms of Service tap
-    // Navigate to terms page or show dialog
+  void _handleTermsTap() async {
+    try {
+      final Uri termsUrl = Uri.parse('https://flutter.dev');
+      
+      // Try different launch modes
+      bool launched = false;
+      
+      // First try with platformDefault
+      if (await canLaunchUrl(termsUrl)) {
+        try {
+          await launchUrl(termsUrl, mode: LaunchMode.platformDefault);
+          launched = true;
+        } catch (e) {
+          print('Platform default failed: $e');
+        }
+      }
+      
+      // If that fails, try externalApplication
+      if (!launched) {
+        try {
+          await launchUrl(termsUrl, mode: LaunchMode.externalApplication);
+          launched = true;
+        } catch (e) {
+          print('External application failed: $e');
+        }
+      }
+      
+      // If that fails, try inAppWebView
+      if (!launched) {
+        try {
+          await launchUrl(termsUrl, mode: LaunchMode.inAppWebView);
+          launched = true;
+        } catch (e) {
+          print('In-app web view failed: $e');
+        }
+      }
+      
+      if (!launched) {
+        print('All launch modes failed for URL: $termsUrl');
+      }
+    } catch (e) {
+      print('Error launching terms URL: $e');
+    }
   }
 
-  void _handlePrivacyTap() {
-    // Handle Privacy Policy tap
-    // Navigate to privacy page or show dialog
+  void _handlePrivacyTap() async {
+    try {
+      final Uri privacyUrl = Uri.parse('https://www.termsfeed.com/live/3b6620be-2dfc-4fba-9ecc-1695ecd1eee3');
+      
+      // Try different launch modes
+      bool launched = false;
+      
+      // First try with platformDefault
+      if (await canLaunchUrl(privacyUrl)) {
+        try {
+          await launchUrl(privacyUrl, mode: LaunchMode.platformDefault);
+          launched = true;
+        } catch (e) {
+          print('Platform default failed: $e');
+        }
+      }
+      
+      // If that fails, try externalApplication
+      if (!launched) {
+        try {
+          await launchUrl(privacyUrl, mode: LaunchMode.externalApplication);
+          launched = true;
+        } catch (e) {
+          print('External application failed: $e');
+        }
+      }
+      
+      // If that fails, try inAppWebView
+      if (!launched) {
+        try {
+          await launchUrl(privacyUrl, mode: LaunchMode.inAppWebView);
+          launched = true;
+        } catch (e) {
+          print('In-app web view failed: $e');
+        }
+      }
+      
+      if (!launched) {
+        print('All launch modes failed for URL: $privacyUrl');
+      }
+    } catch (e) {
+      print('Error launching privacy URL: $e');
+    }
   }
 
   @override

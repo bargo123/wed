@@ -12,7 +12,9 @@ import 'package:wesal/src/presentation/singup/widgets/register_app_bar.dart';
 import 'package:wesal_ui_system/components/keep_alive_widget.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
+  final Map<String, String?>? appleData;
+  
+  const RegisterScreen({super.key, this.appleData});
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -24,6 +26,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   void initState() {
     super.initState();
+    print("RegisterScreen: Apple data received: ${widget.appleData}");
   }
 
   @override
@@ -42,34 +45,74 @@ class _RegisterScreenState extends State<RegisterScreen> {
             );
           }
         },
-        child: Scaffold(
-          appBar: RegisterAppBar(),
-          resizeToAvoidBottomInset: false,
-          backgroundColor: Colors.white,
-          body: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height,
-            child: Column(
-              children: [
-                Expanded(
-                  child: PageView(
-                    physics: NeverScrollableScrollPhysics(),
-                    controller: _pageController,
-                    children: [
-                      KeepAlivePage(child: NameDatePage()),
-                      KeepAlivePage(child: GenderPage()),
-                      KeepAlivePage(child: AddImagesPage()),
-                      KeepAlivePage(child: AvatarPage()),
-                      KeepAlivePage(child: HobbiesPage()),
-                      KeepAlivePage(child: EducationPage()),
-                    ],
+        child: AppleDataHandler(
+          appleData: widget.appleData,
+          child: Scaffold(
+            appBar: RegisterAppBar(),
+            resizeToAvoidBottomInset: false,
+            backgroundColor: Colors.white,
+            body: SizedBox(
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: PageView(
+                      physics: NeverScrollableScrollPhysics(),
+                      controller: _pageController,
+                      children: [
+                        KeepAlivePage(child: NameDatePage()),
+                        KeepAlivePage(child: GenderPage()),
+                        KeepAlivePage(child: AddImagesPage()),
+                        KeepAlivePage(child: AvatarPage()),
+                        KeepAlivePage(child: HobbiesPage()),
+                        KeepAlivePage(child: EducationPage()),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
       ),
     );
+  }
+}
+
+class AppleDataHandler extends StatefulWidget {
+  final Map<String, String?>? appleData;
+  final Widget child;
+
+  const AppleDataHandler({
+    super.key,
+    required this.appleData,
+    required this.child,
+  });
+
+  @override
+  State<AppleDataHandler> createState() => _AppleDataHandlerState();
+}
+
+class _AppleDataHandlerState extends State<AppleDataHandler> {
+  bool _hasHandledAppleData = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.appleData != null && !_hasHandledAppleData) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        print("AppleDataHandler: Sending Apple data to RegisterBloc");
+        context.read<RegisterBloc>().add(
+          RegisterEvent.prePopulateAppleData(widget.appleData!),
+        );
+        _hasHandledAppleData = true;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return widget.child;
   }
 }

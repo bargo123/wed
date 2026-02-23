@@ -125,11 +125,11 @@ return emitUserData(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String id)?  fetchUser,TResult Function( String id)?  likeUser,TResult Function( String id,  UserDetailsInfoModel userData)?  fetchUserLikeStatus,TResult Function( bool isLiked,  UserDetailsInfoModel userData)?  emitUserData,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String id)?  fetchUser,TResult Function( String id,  Function onSuccess)?  likeUser,TResult Function( String id,  UserDetailsInfoModel userData)?  fetchUserLikeStatus,TResult Function( bool isLiked,  UserDetailsInfoModel userData)?  emitUserData,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FetchUser() when fetchUser != null:
 return fetchUser(_that.id);case _LikeUser() when likeUser != null:
-return likeUser(_that.id);case _FetchUserLikeStatus() when fetchUserLikeStatus != null:
+return likeUser(_that.id,_that.onSuccess);case _FetchUserLikeStatus() when fetchUserLikeStatus != null:
 return fetchUserLikeStatus(_that.id,_that.userData);case _EmitUserData() when emitUserData != null:
 return emitUserData(_that.isLiked,_that.userData);case _:
   return orElse();
@@ -149,11 +149,11 @@ return emitUserData(_that.isLiked,_that.userData);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String id)  fetchUser,required TResult Function( String id)  likeUser,required TResult Function( String id,  UserDetailsInfoModel userData)  fetchUserLikeStatus,required TResult Function( bool isLiked,  UserDetailsInfoModel userData)  emitUserData,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String id)  fetchUser,required TResult Function( String id,  Function onSuccess)  likeUser,required TResult Function( String id,  UserDetailsInfoModel userData)  fetchUserLikeStatus,required TResult Function( bool isLiked,  UserDetailsInfoModel userData)  emitUserData,}) {final _that = this;
 switch (_that) {
 case _FetchUser():
 return fetchUser(_that.id);case _LikeUser():
-return likeUser(_that.id);case _FetchUserLikeStatus():
+return likeUser(_that.id,_that.onSuccess);case _FetchUserLikeStatus():
 return fetchUserLikeStatus(_that.id,_that.userData);case _EmitUserData():
 return emitUserData(_that.isLiked,_that.userData);}
 }
@@ -169,11 +169,11 @@ return emitUserData(_that.isLiked,_that.userData);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String id)?  fetchUser,TResult? Function( String id)?  likeUser,TResult? Function( String id,  UserDetailsInfoModel userData)?  fetchUserLikeStatus,TResult? Function( bool isLiked,  UserDetailsInfoModel userData)?  emitUserData,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String id)?  fetchUser,TResult? Function( String id,  Function onSuccess)?  likeUser,TResult? Function( String id,  UserDetailsInfoModel userData)?  fetchUserLikeStatus,TResult? Function( bool isLiked,  UserDetailsInfoModel userData)?  emitUserData,}) {final _that = this;
 switch (_that) {
 case _FetchUser() when fetchUser != null:
 return fetchUser(_that.id);case _LikeUser() when likeUser != null:
-return likeUser(_that.id);case _FetchUserLikeStatus() when fetchUserLikeStatus != null:
+return likeUser(_that.id,_that.onSuccess);case _FetchUserLikeStatus() when fetchUserLikeStatus != null:
 return fetchUserLikeStatus(_that.id,_that.userData);case _EmitUserData() when emitUserData != null:
 return emitUserData(_that.isLiked,_that.userData);case _:
   return null;
@@ -253,10 +253,11 @@ as String,
 
 
 class _LikeUser implements ProfileDetailsEvent {
-  const _LikeUser(this.id);
+  const _LikeUser(this.id, this.onSuccess);
   
 
  final  String id;
+ final  Function onSuccess;
 
 /// Create a copy of ProfileDetailsEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -268,16 +269,16 @@ _$LikeUserCopyWith<_LikeUser> get copyWith => __$LikeUserCopyWithImpl<_LikeUser>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LikeUser&&(identical(other.id, id) || other.id == id));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LikeUser&&(identical(other.id, id) || other.id == id)&&(identical(other.onSuccess, onSuccess) || other.onSuccess == onSuccess));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id);
+int get hashCode => Object.hash(runtimeType,id,onSuccess);
 
 @override
 String toString() {
-  return 'ProfileDetailsEvent.likeUser(id: $id)';
+  return 'ProfileDetailsEvent.likeUser(id: $id, onSuccess: $onSuccess)';
 }
 
 
@@ -288,7 +289,7 @@ abstract mixin class _$LikeUserCopyWith<$Res> implements $ProfileDetailsEventCop
   factory _$LikeUserCopyWith(_LikeUser value, $Res Function(_LikeUser) _then) = __$LikeUserCopyWithImpl;
 @useResult
 $Res call({
- String id
+ String id, Function onSuccess
 });
 
 
@@ -305,10 +306,11 @@ class __$LikeUserCopyWithImpl<$Res>
 
 /// Create a copy of ProfileDetailsEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? id = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? id = null,Object? onSuccess = null,}) {
   return _then(_LikeUser(
 null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,
+as String,null == onSuccess ? _self.onSuccess : onSuccess // ignore: cast_nullable_to_non_nullable
+as Function,
   ));
 }
 

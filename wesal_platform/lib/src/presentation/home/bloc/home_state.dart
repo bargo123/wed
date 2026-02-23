@@ -4,6 +4,10 @@ part of 'home_bloc.dart';
 sealed class HomeState with _$HomeState {
   const factory HomeState({
     @Default([]) List<UserInfoModel> users,
+    @Default([]) List<UserInfoModel> filteredUsers,
+    @Default([]) List<String> blockedUserIds,
+    @Default([]) List<String> usersWhoBlockedMeIds,
+    @Default(FilterModel()) FilterModel filter,
     @Default(HomeProcessState.loading()) HomeProcessState processState,
   }) = _HomeState;
 }

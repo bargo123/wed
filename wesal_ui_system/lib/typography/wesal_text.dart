@@ -10,6 +10,7 @@ class WesalText extends StatelessWidget {
     this.textHeightBehavior,
     this.maxLines,
     this.textColor,
+    this.fontSize,
   });
   final String text;
   final TextStyle? style;
@@ -18,14 +19,16 @@ class WesalText extends StatelessWidget {
   final bool softWrap;
   final Color? textColor;
   final TextHeightBehavior? textHeightBehavior;
+  final double? fontSize;
   @override
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: style?.copyWith(color: textColor) ?? TextStyle(color: textColor),
+      style: style?.copyWith(color: textColor,fontSize: fontSize) ?? TextStyle(color: textColor,fontSize: fontSize),
       softWrap: softWrap,
       textAlign: textAlign,
       maxLines: maxLines,
+    
       textHeightBehavior: textHeightBehavior,
     );
   }

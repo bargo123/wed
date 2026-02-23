@@ -1,4 +1,4 @@
-library preferences;
+library;
 
 import 'package:preferences/src/wesal_preferences.dart';
 import 'package:preferences/src/wesal_preferences_impl.dart';

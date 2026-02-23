@@ -13,7 +13,7 @@ class WesalUserAvatarProvider {
   /// Returns an ImageProvider that uses cached network image with fallback
   ImageProvider getImageProvider() {
     try {
-      if (userImage.isNotEmpty) {
+      if (userImage.isNotEmpty && Uri.tryParse(userImage)?.hasAbsolutePath == true) {
         return CachedNetworkImageProvider(userImage);
       } else {
         return AssetImage(userAvatar);
@@ -33,6 +33,11 @@ class WesalUserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (userImage.isEmpty || Uri.tryParse(userImage)?.hasAbsolutePath != true) {
+      return userAvatar != null
+          ? Image.asset(userAvatar!, fit: BoxFit.cover)
+          : Container();
+    }
     return CachedNetworkImage(
       imageUrl: userImage,
       fit: BoxFit.cover,

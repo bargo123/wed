@@ -29,7 +29,6 @@ class _SigninScreenState extends State<SigninScreen> {
           state.proccessState.mapOrNull(
             success: (success) {
               if (success.hasAccount) {
-                print("hihiuhhiuiuhih");
                 Navigator.pushNamedAndRemoveUntil(
                   context,
                   RoutesConstants.navBar,
@@ -42,6 +41,15 @@ class _SigninScreenState extends State<SigninScreen> {
                   (route) => false,
                 );
               }
+            },
+            appleDataReceived: (appleData) {
+              // Store Apple data for registration
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                RoutesConstants.regester,
+                (route) => false,
+                arguments: appleData.appleData,
+              );
             },
           );
         },

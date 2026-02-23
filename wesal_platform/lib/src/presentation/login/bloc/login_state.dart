@@ -13,4 +13,5 @@ class LoginProccessState with _$LoginProccessState {
   const factory LoginProccessState.loading() = _Loading;
   const factory LoginProccessState.success(bool hasAccount) = _Success;
   const factory LoginProccessState.error(String message) = _Error;
+  const factory LoginProccessState.appleDataReceived(Map<String, String?> appleData) = _AppleDataReceived;
 }

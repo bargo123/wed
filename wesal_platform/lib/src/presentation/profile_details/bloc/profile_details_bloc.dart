@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:get_it/get_it.dart';
 import 'package:wesal/src/data/user_details_info_model.dart';
 import 'package:wesal/src/domain/usecase/get_user_details_by_id_use_case.dart';
 import 'package:wesal/src/domain/usecase/is_user_liked_use_case.dart';
 import 'package:wesal/src/domain/usecase/like_user_use_case.dart';
+import 'package:wesal/src/domain/usecase/remove_like_use_case.dart';
+import 'package:wesal/src/presentation/likes/bloc/likes_bloc.dart';
 
 part 'profile_details_event.dart';
 part 'profile_details_state.dart';
@@ -16,9 +19,11 @@ class ProfileDetailsBloc
     required GetUserDetailsByIdUseCase getUserDetailsByIdUseCase,
     required IsUserLikedUseCase isUserLikedUseCase,
     required LikeUserUseCase likeUserUseCase,
+    required RemoveLikeUseCase removeLikeUseCase,
   }) : _getUserDetailsByIdUseCase = getUserDetailsByIdUseCase,
        _isUserLikedUseCase = isUserLikedUseCase,
        _likeUserUseCase = likeUserUseCase,
+       _removeLikeUseCase = removeLikeUseCase,
        super(const ProfileDetailsState()) {
     on<_FetchUser>(_onFetchUser);
     on<_EmitUserData>(_onEmitUserData);
@@ -28,6 +33,7 @@ class ProfileDetailsBloc
   final GetUserDetailsByIdUseCase _getUserDetailsByIdUseCase;
   final IsUserLikedUseCase _isUserLikedUseCase;
   final LikeUserUseCase _likeUserUseCase;
+  final RemoveLikeUseCase _removeLikeUseCase;
 
   FutureOr<void> _onFetchUser(
     _FetchUser event,
@@ -63,7 +69,9 @@ class ProfileDetailsBloc
       },
       (isLikedStream) {
         isLikedStream.listen((value) {
-          add(ProfileDetailsEvent.emitUserData(value, event.userData));
+          if(!isClosed) {
+            add(ProfileDetailsEvent.emitUserData(value, event.userData));
+          }
         });
       },
     );
@@ -86,6 +94,23 @@ class ProfileDetailsBloc
     _LikeUser event,
     Emitter<ProfileDetailsState> emit,
   ) async {
+    if(state.isUserLiked == true) {
+      final removeRequest = await _removeLikeUseCase(event.id).run();
+      removeRequest.fold(
+        (failure) {
+        },
+        (r) {
+          event.onSuccess();
+          // Refresh LikesBloc after successful removal
+          try {
+            GetIt.instance<LikesBloc>().add(LikesEvent.subscribe());
+          } catch (e) {
+            print('Could not refresh LikesBloc: $e');
+          }
+        },
+      );
+    }else{
+
     final likeRequest = await _likeUserUseCase(event.id).run();
 
     likeRequest.fold(
@@ -94,7 +119,14 @@ class ProfileDetailsBloc
       },
       (isLiked) {
         print('isLiked');
+        // Refresh LikesBloc after successful like
+        try {
+          GetIt.instance<LikesBloc>().add(LikesEvent.subscribe());
+        } catch (e) {
+          print('Could not refresh LikesBloc: $e');
+        }
       },
     );
+  }
   }
 }

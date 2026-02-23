@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wesal/gen/assets.gen.dart';
+import 'package:wesal/l10n/gen/wesal_localization.gen.dart';
 import 'package:wesal_ui_system/components/wesal_user_avatar.dart';
 import 'package:wesal_ui_system/theme/wesal_theme.dart';
 import 'package:wesal_ui_system/typography/text_style.dart';
@@ -13,20 +14,21 @@ class ProfileImages extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        images.isEmpty ? _buildEmptyState() : _buildImageGrid(context),
+        images.isEmpty ? _buildEmptyState(context) : _buildImageGrid(context),
         const SizedBox(height: 200),
       ],
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
+    final l10n = WesalLocalization.of(context);
     return Column(
       children: [
         const Divider(),
         const SizedBox(height: 70),
         Assets.images.noImagesIc.svg(height: 70, width: 70),
         const SizedBox(height: 10),
-        WesalText("No images available", style: WesalTextStyles.bold16),
+        WesalText(l10n.no_images_available, style: WesalTextStyles.bold16),
       ],
     );
   }

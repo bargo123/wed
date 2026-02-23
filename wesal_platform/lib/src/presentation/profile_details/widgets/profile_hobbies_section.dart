@@ -23,18 +23,19 @@ class ProfileHobbiesSection extends StatelessWidget {
       children: [
         WesalText(
           l10n.hobbies_and_interests,
-          style: WesalTextStyles.bold16,
+          style: WesalTextStyles.header20Bold,
           textColor: theme.colors.blackColor,
           textAlign: TextAlign.start,
         ),
         HobbiesInterestsBuilder(
+          isTileSelectable: false,
           isExpandable: false,
           alignment: CrossAxisAlignment.center,
-          borderColor: theme.colors.styleRed,
-          selectedColor: theme.colors.styleRed,
+          borderColor: theme.colors.datingModeSecondary,
+          selectedColor: theme.colors.datingModeSecondary,
           hobbiesList: user?.hobbies ?? [],
           selectedHobbies: user?.hobbies ?? [],
-          language: "en",
+          language: l10n.localeName,
         ),
       ],
     );

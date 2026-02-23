@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wesal/l10n/gen/wesal_localization.gen.dart';
 import 'package:wesal/resources/hobbies_translations.dart';
 import 'package:wesal/src/presentation/widgets/wesal_hobbies_builder/wesal_hobbies_builder.dart';
 import 'package:wesal_ui_system/theme/wesal_theme.dart';
@@ -37,22 +38,24 @@ class HobbiesSelectionWidget extends StatelessWidget {
   final bool hasBackButton;
 
   // Fixed configurations
-  static const List<String> _categories = [
+   static const List<String> _categories = [
     'arts',
     'lifestyle',
     'sports',
     'food',
   ];
-  static const Map<String, String> _categoryTitles = {
-    'arts': 'Arts',
-    'lifestyle': 'Lifestyle',
-    'sports': 'Sports',
-    'food': 'Food',
-  };
+  
 
   @override
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context);
+    Map<String, String> categoryTitles = {
+    'arts': WesalLocalization.of(context).arts,
+    'lifestyle': WesalLocalization.of(context).lifestyle,
+    'sports': WesalLocalization.of(context).sports,
+    'food': WesalLocalization.of(context).food,
+    };
+
     final theme = WesalTheme.of(context);
 
     return Stack(
@@ -63,7 +66,7 @@ class HobbiesSelectionWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               if (showHeader) SizedBox(height: 30),
-              if (showHeader) _buildHeader(theme),
+              if (showHeader) _buildHeader(theme, context),
               if (showHeader) const SizedBox(height: 20),
               Padding(
                 padding: padding,
@@ -74,6 +77,7 @@ class HobbiesSelectionWidget extends StatelessWidget {
                           children: [
                             _buildCategorySection(
                               category: category,
+                              categoryTitles: categoryTitles,
                               locale: locale,
                               theme: theme,
                             ),
@@ -100,9 +104,9 @@ class HobbiesSelectionWidget extends StatelessWidget {
                     child: InkWell(
                       onTap: () => Navigator.of(context).pop(),
                       child: Icon(
-                        Icons.arrow_back,
+                         Icons.close,
                         color: theme.colors.gray1,
-                        size: 24,
+                        size: 30,
                       ),
                     ),
                   ),
@@ -113,7 +117,7 @@ class HobbiesSelectionWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(WesalThemeData theme) {
+  Widget _buildHeader(WesalThemeData theme, BuildContext context) {
     return Center(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -121,12 +125,12 @@ class HobbiesSelectionWidget extends StatelessWidget {
           Column(
             children: [
               WesalText(
-                title,
+                WesalLocalization.of(context).hobbies_and_interests,
                 textColor: theme.colors.gray1,
                 style: WesalTextStyles.header20Bold,
               ),
               WesalText(
-                subtitle,
+                WesalLocalization.of(context).select_two_at_least,
                 textColor: theme.colors.gray2,
                 style: WesalTextStyles.smallText12,
               ),
@@ -140,13 +144,14 @@ class HobbiesSelectionWidget extends StatelessWidget {
 
   Widget _buildCategorySection({
     required String category,
+    required Map<String, String> categoryTitles,
     required Locale locale,
     required WesalThemeData theme,
   }) {
     return Column(
       children: [
         WesalText(
-          _categoryTitles[category] ?? category,
+          categoryTitles[category] ?? category,
           textColor: theme.colors.gray1,
           style: WesalTextStyles.header20Bold,
         ),

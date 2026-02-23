@@ -14,7 +14,7 @@ class ProfileAvatar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: theme.colors.styleRed, width: 3.0),
+        border: Border.all(color: theme.colors.datingModeSecondary, width: 3.0),
       ),
       child: CircleAvatar(
         radius: 70,

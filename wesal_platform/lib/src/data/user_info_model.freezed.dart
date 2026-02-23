@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserInfoModel {
 
- String get name; String get mainImage; String get age; String get id; String get avatar;
+ String get name; String get mainImage; String get age; String get id; String get avatar; String get gender; bool get isOnline; DateTime? get lastSeen;
 /// Create a copy of UserInfoModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $UserInfoModelCopyWith<UserInfoModel> get copyWith => _$UserInfoModelCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.mainImage, mainImage) || other.mainImage == mainImage)&&(identical(other.age, age) || other.age == age)&&(identical(other.id, id) || other.id == id)&&(identical(other.avatar, avatar) || other.avatar == avatar));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.mainImage, mainImage) || other.mainImage == mainImage)&&(identical(other.age, age) || other.age == age)&&(identical(other.id, id) || other.id == id)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.lastSeen, lastSeen) || other.lastSeen == lastSeen));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,mainImage,age,id,avatar);
+int get hashCode => Object.hash(runtimeType,name,mainImage,age,id,avatar,gender,isOnline,lastSeen);
 
 @override
 String toString() {
-  return 'UserInfoModel(name: $name, mainImage: $mainImage, age: $age, id: $id, avatar: $avatar)';
+  return 'UserInfoModel(name: $name, mainImage: $mainImage, age: $age, id: $id, avatar: $avatar, gender: $gender, isOnline: $isOnline, lastSeen: $lastSeen)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $UserInfoModelCopyWith<$Res>  {
   factory $UserInfoModelCopyWith(UserInfoModel value, $Res Function(UserInfoModel) _then) = _$UserInfoModelCopyWithImpl;
 @useResult
 $Res call({
- String name, String mainImage, String age, String id, String avatar
+ String name, String mainImage, String age, String id, String avatar, String gender, bool isOnline, DateTime? lastSeen
 });
 
 
@@ -65,14 +65,17 @@ class _$UserInfoModelCopyWithImpl<$Res>
 
 /// Create a copy of UserInfoModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? mainImage = null,Object? age = null,Object? id = null,Object? avatar = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? mainImage = null,Object? age = null,Object? id = null,Object? avatar = null,Object? gender = null,Object? isOnline = null,Object? lastSeen = freezed,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,mainImage: null == mainImage ? _self.mainImage : mainImage // ignore: cast_nullable_to_non_nullable
 as String,age: null == age ? _self.age : age // ignore: cast_nullable_to_non_nullable
 as String,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
-as String,
+as String,gender: null == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
+as String,isOnline: null == isOnline ? _self.isOnline : isOnline // ignore: cast_nullable_to_non_nullable
+as bool,lastSeen: freezed == lastSeen ? _self.lastSeen : lastSeen // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -154,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String mainImage,  String age,  String id,  String avatar)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String mainImage,  String age,  String id,  String avatar,  String gender,  bool isOnline,  DateTime? lastSeen)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserInfoModel() when $default != null:
-return $default(_that.name,_that.mainImage,_that.age,_that.id,_that.avatar);case _:
+return $default(_that.name,_that.mainImage,_that.age,_that.id,_that.avatar,_that.gender,_that.isOnline,_that.lastSeen);case _:
   return orElse();
 
 }
@@ -175,10 +178,10 @@ return $default(_that.name,_that.mainImage,_that.age,_that.id,_that.avatar);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String mainImage,  String age,  String id,  String avatar)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String mainImage,  String age,  String id,  String avatar,  String gender,  bool isOnline,  DateTime? lastSeen)  $default,) {final _that = this;
 switch (_that) {
 case _UserInfoModel():
-return $default(_that.name,_that.mainImage,_that.age,_that.id,_that.avatar);}
+return $default(_that.name,_that.mainImage,_that.age,_that.id,_that.avatar,_that.gender,_that.isOnline,_that.lastSeen);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -192,10 +195,10 @@ return $default(_that.name,_that.mainImage,_that.age,_that.id,_that.avatar);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String mainImage,  String age,  String id,  String avatar)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String mainImage,  String age,  String id,  String avatar,  String gender,  bool isOnline,  DateTime? lastSeen)?  $default,) {final _that = this;
 switch (_that) {
 case _UserInfoModel() when $default != null:
-return $default(_that.name,_that.mainImage,_that.age,_that.id,_that.avatar);case _:
+return $default(_that.name,_that.mainImage,_that.age,_that.id,_that.avatar,_that.gender,_that.isOnline,_that.lastSeen);case _:
   return null;
 
 }
@@ -207,7 +210,7 @@ return $default(_that.name,_that.mainImage,_that.age,_that.id,_that.avatar);case
 @JsonSerializable()
 
 class _UserInfoModel implements UserInfoModel {
-   _UserInfoModel({required this.name, required this.mainImage, required this.age, required this.id, required this.avatar});
+   _UserInfoModel({required this.name, required this.mainImage, required this.age, required this.id, required this.avatar, required this.gender, this.isOnline = false, this.lastSeen});
   factory _UserInfoModel.fromJson(Map<String, dynamic> json) => _$UserInfoModelFromJson(json);
 
 @override final  String name;
@@ -215,6 +218,9 @@ class _UserInfoModel implements UserInfoModel {
 @override final  String age;
 @override final  String id;
 @override final  String avatar;
+@override final  String gender;
+@override@JsonKey() final  bool isOnline;
+@override final  DateTime? lastSeen;
 
 /// Create a copy of UserInfoModel
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +235,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.mainImage, mainImage) || other.mainImage == mainImage)&&(identical(other.age, age) || other.age == age)&&(identical(other.id, id) || other.id == id)&&(identical(other.avatar, avatar) || other.avatar == avatar));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.mainImage, mainImage) || other.mainImage == mainImage)&&(identical(other.age, age) || other.age == age)&&(identical(other.id, id) || other.id == id)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.lastSeen, lastSeen) || other.lastSeen == lastSeen));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,mainImage,age,id,avatar);
+int get hashCode => Object.hash(runtimeType,name,mainImage,age,id,avatar,gender,isOnline,lastSeen);
 
 @override
 String toString() {
-  return 'UserInfoModel(name: $name, mainImage: $mainImage, age: $age, id: $id, avatar: $avatar)';
+  return 'UserInfoModel(name: $name, mainImage: $mainImage, age: $age, id: $id, avatar: $avatar, gender: $gender, isOnline: $isOnline, lastSeen: $lastSeen)';
 }
 
 
@@ -249,7 +255,7 @@ abstract mixin class _$UserInfoModelCopyWith<$Res> implements $UserInfoModelCopy
   factory _$UserInfoModelCopyWith(_UserInfoModel value, $Res Function(_UserInfoModel) _then) = __$UserInfoModelCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String mainImage, String age, String id, String avatar
+ String name, String mainImage, String age, String id, String avatar, String gender, bool isOnline, DateTime? lastSeen
 });
 
 
@@ -266,14 +272,17 @@ class __$UserInfoModelCopyWithImpl<$Res>
 
 /// Create a copy of UserInfoModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? mainImage = null,Object? age = null,Object? id = null,Object? avatar = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? mainImage = null,Object? age = null,Object? id = null,Object? avatar = null,Object? gender = null,Object? isOnline = null,Object? lastSeen = freezed,}) {
   return _then(_UserInfoModel(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,mainImage: null == mainImage ? _self.mainImage : mainImage // ignore: cast_nullable_to_non_nullable
 as String,age: null == age ? _self.age : age // ignore: cast_nullable_to_non_nullable
 as String,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
-as String,
+as String,gender: null == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
+as String,isOnline: null == isOnline ? _self.isOnline : isOnline // ignore: cast_nullable_to_non_nullable
+as bool,lastSeen: freezed == lastSeen ? _self.lastSeen : lastSeen // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 

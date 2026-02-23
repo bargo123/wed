@@ -24,6 +24,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     on<_NextStep>(_nextStep);
     on<_PreviousStep>(_previousStep);
     on<_NameChanged>(_onNameChanged);
+    on<_PrePopulateAppleData>(_onPrePopulateAppleData);
     on<_DateOfBirthChanged>(_onDateOfBirthChanged);
     on<_GenderChanged>(_onGenderChanged);
     on<_AddImage>(_onAddImage);
@@ -36,6 +37,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     on<_EnterAccubation>(_onEnterAccubation);
     on<_SubmitUserInfo>(_onSubmitUserInfo);
     on<_AddAvatar>(_onAddAvatar);
+    on<_SkipEducation>(_onSkipEducation);
   }
   FutureOr<void> _nextStep(_NextStep event, Emitter<RegisterState> emit) {
     emit(state.copyWith(stepIndex: state.stepIndex + 1));
@@ -61,6 +63,34 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
         name: event.name,
       ),
     );
+  }
+
+  FutureOr<void> _onPrePopulateAppleData(
+    _PrePopulateAppleData event,
+    Emitter<RegisterState> emit,
+  ) {
+    final appleData = event.appleData;
+    final name = appleData['name'];
+    
+    print("Apple data received: $appleData");
+    print("Extracted name: $name");
+    
+    if (name != null && name.isNotEmpty) {
+      print("Setting name in state: $name");
+      emit(
+        state.copyWith(
+          name: name,
+          isNamePageButtonEnabled: _checkIfNameAndDateOfBirthAreValid(
+            name,
+            state.dateOfBirth ?? "",
+          ),
+        ),
+      );
+    } else {
+      print("No name found in Apple data or name is empty - user will need to enter manually");
+      // This is normal behavior - Apple only provides data on first sign-in
+      // Don't emit anything - let the user enter their name manually
+    }
   }
 
   FutureOr<void> _onDateOfBirthChanged(
@@ -234,7 +264,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
 
     uploadUserInfoRequest.fold(
       (l) {
-        print(l);
+        event.onFailure();
       },
       (r) {
         event.onSuccess();
@@ -283,5 +313,9 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
 
   FutureOr<void> _onAddAvatar(_AddAvatar event, Emitter<RegisterState> emit) {
     emit(state.copyWith(selectedAvatar: event.avatar));
+  }
+
+  FutureOr<void> _onSkipEducation(_SkipEducation event, Emitter<RegisterState> emit) {
+    emit(state.copyWith(education: null, accubation: null));
   }
 }

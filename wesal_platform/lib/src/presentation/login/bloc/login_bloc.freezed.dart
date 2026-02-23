@@ -14,30 +14,61 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LoginEvent {
 
-
+ void Function() get onDismissLoadingToast;
+/// Create a copy of LoginEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LoginEventCopyWith<LoginEvent> get copyWith => _$LoginEventCopyWithImpl<LoginEvent>(this as LoginEvent, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginEvent);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginEvent&&(identical(other.onDismissLoadingToast, onDismissLoadingToast) || other.onDismissLoadingToast == onDismissLoadingToast));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,onDismissLoadingToast);
 
 @override
 String toString() {
-  return 'LoginEvent()';
+  return 'LoginEvent(onDismissLoadingToast: $onDismissLoadingToast)';
 }
 
 
 }
 
 /// @nodoc
-class $LoginEventCopyWith<$Res>  {
-$LoginEventCopyWith(LoginEvent _, $Res Function(LoginEvent) __);
+abstract mixin class $LoginEventCopyWith<$Res>  {
+  factory $LoginEventCopyWith(LoginEvent value, $Res Function(LoginEvent) _then) = _$LoginEventCopyWithImpl;
+@useResult
+$Res call({
+ void Function() onDismissLoadingToast
+});
+
+
+
+
+}
+/// @nodoc
+class _$LoginEventCopyWithImpl<$Res>
+    implements $LoginEventCopyWith<$Res> {
+  _$LoginEventCopyWithImpl(this._self, this._then);
+
+  final LoginEvent _self;
+  final $Res Function(LoginEvent) _then;
+
+/// Create a copy of LoginEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? onDismissLoadingToast = null,}) {
+  return _then(_self.copyWith(
+onDismissLoadingToast: null == onDismissLoadingToast ? _self.onDismissLoadingToast : onDismissLoadingToast // ignore: cast_nullable_to_non_nullable
+as void Function(),
+  ));
+}
+
 }
 
 
@@ -55,11 +86,13 @@ extension LoginEventPatterns on LoginEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _GoogleSignin value)?  googleSignin,TResult Function( _CheckUserExistance value)?  checkUserExistance,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _GoogleSignin value)?  googleSignin,TResult Function( _AppleSignin value)?  appleSignin,TResult Function( _GetAppleData value)?  getAppleData,TResult Function( _CheckUserExistance value)?  checkUserExistance,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _GoogleSignin() when googleSignin != null:
-return googleSignin(_that);case _CheckUserExistance() when checkUserExistance != null:
+return googleSignin(_that);case _AppleSignin() when appleSignin != null:
+return appleSignin(_that);case _GetAppleData() when getAppleData != null:
+return getAppleData(_that);case _CheckUserExistance() when checkUserExistance != null:
 return checkUserExistance(_that);case _:
   return orElse();
 
@@ -78,15 +111,14 @@ return checkUserExistance(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _GoogleSignin value)  googleSignin,required TResult Function( _CheckUserExistance value)  checkUserExistance,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _GoogleSignin value)  googleSignin,required TResult Function( _AppleSignin value)  appleSignin,required TResult Function( _GetAppleData value)  getAppleData,required TResult Function( _CheckUserExistance value)  checkUserExistance,}){
 final _that = this;
 switch (_that) {
 case _GoogleSignin():
-return googleSignin(_that);case _CheckUserExistance():
-return checkUserExistance(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
+return googleSignin(_that);case _AppleSignin():
+return appleSignin(_that);case _GetAppleData():
+return getAppleData(_that);case _CheckUserExistance():
+return checkUserExistance(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -100,11 +132,13 @@ return checkUserExistance(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _GoogleSignin value)?  googleSignin,TResult? Function( _CheckUserExistance value)?  checkUserExistance,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _GoogleSignin value)?  googleSignin,TResult? Function( _AppleSignin value)?  appleSignin,TResult? Function( _GetAppleData value)?  getAppleData,TResult? Function( _CheckUserExistance value)?  checkUserExistance,}){
 final _that = this;
 switch (_that) {
 case _GoogleSignin() when googleSignin != null:
-return googleSignin(_that);case _CheckUserExistance() when checkUserExistance != null:
+return googleSignin(_that);case _AppleSignin() when appleSignin != null:
+return appleSignin(_that);case _GetAppleData() when getAppleData != null:
+return getAppleData(_that);case _CheckUserExistance() when checkUserExistance != null:
 return checkUserExistance(_that);case _:
   return null;
 
@@ -122,11 +156,13 @@ return checkUserExistance(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  googleSignin,TResult Function()?  checkUserExistance,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( void Function() onDismissLoadingToast)?  googleSignin,TResult Function( void Function() onDismissLoadingToast)?  appleSignin,TResult Function( void Function() onDismissLoadingToast)?  getAppleData,TResult Function( void Function() onDismissLoadingToast)?  checkUserExistance,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GoogleSignin() when googleSignin != null:
-return googleSignin();case _CheckUserExistance() when checkUserExistance != null:
-return checkUserExistance();case _:
+return googleSignin(_that.onDismissLoadingToast);case _AppleSignin() when appleSignin != null:
+return appleSignin(_that.onDismissLoadingToast);case _GetAppleData() when getAppleData != null:
+return getAppleData(_that.onDismissLoadingToast);case _CheckUserExistance() when checkUserExistance != null:
+return checkUserExistance(_that.onDismissLoadingToast);case _:
   return orElse();
 
 }
@@ -144,14 +180,13 @@ return checkUserExistance();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  googleSignin,required TResult Function()  checkUserExistance,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( void Function() onDismissLoadingToast)  googleSignin,required TResult Function( void Function() onDismissLoadingToast)  appleSignin,required TResult Function( void Function() onDismissLoadingToast)  getAppleData,required TResult Function( void Function() onDismissLoadingToast)  checkUserExistance,}) {final _that = this;
 switch (_that) {
 case _GoogleSignin():
-return googleSignin();case _CheckUserExistance():
-return checkUserExistance();case _:
-  throw StateError('Unexpected subclass');
-
-}
+return googleSignin(_that.onDismissLoadingToast);case _AppleSignin():
+return appleSignin(_that.onDismissLoadingToast);case _GetAppleData():
+return getAppleData(_that.onDismissLoadingToast);case _CheckUserExistance():
+return checkUserExistance(_that.onDismissLoadingToast);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -165,11 +200,13 @@ return checkUserExistance();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  googleSignin,TResult? Function()?  checkUserExistance,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( void Function() onDismissLoadingToast)?  googleSignin,TResult? Function( void Function() onDismissLoadingToast)?  appleSignin,TResult? Function( void Function() onDismissLoadingToast)?  getAppleData,TResult? Function( void Function() onDismissLoadingToast)?  checkUserExistance,}) {final _that = this;
 switch (_that) {
 case _GoogleSignin() when googleSignin != null:
-return googleSignin();case _CheckUserExistance() when checkUserExistance != null:
-return checkUserExistance();case _:
+return googleSignin(_that.onDismissLoadingToast);case _AppleSignin() when appleSignin != null:
+return appleSignin(_that.onDismissLoadingToast);case _GetAppleData() when getAppleData != null:
+return getAppleData(_that.onDismissLoadingToast);case _CheckUserExistance() when checkUserExistance != null:
+return checkUserExistance(_that.onDismissLoadingToast);case _:
   return null;
 
 }
@@ -181,65 +218,265 @@ return checkUserExistance();case _:
 
 
 class _GoogleSignin implements LoginEvent {
-  const _GoogleSignin();
+  const _GoogleSignin(this.onDismissLoadingToast);
   
 
+@override final  void Function() onDismissLoadingToast;
 
-
+/// Create a copy of LoginEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GoogleSigninCopyWith<_GoogleSignin> get copyWith => __$GoogleSigninCopyWithImpl<_GoogleSignin>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GoogleSignin);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GoogleSignin&&(identical(other.onDismissLoadingToast, onDismissLoadingToast) || other.onDismissLoadingToast == onDismissLoadingToast));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,onDismissLoadingToast);
 
 @override
 String toString() {
-  return 'LoginEvent.googleSignin()';
+  return 'LoginEvent.googleSignin(onDismissLoadingToast: $onDismissLoadingToast)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class _$GoogleSigninCopyWith<$Res> implements $LoginEventCopyWith<$Res> {
+  factory _$GoogleSigninCopyWith(_GoogleSignin value, $Res Function(_GoogleSignin) _then) = __$GoogleSigninCopyWithImpl;
+@override @useResult
+$Res call({
+ void Function() onDismissLoadingToast
+});
 
 
+
+
+}
+/// @nodoc
+class __$GoogleSigninCopyWithImpl<$Res>
+    implements _$GoogleSigninCopyWith<$Res> {
+  __$GoogleSigninCopyWithImpl(this._self, this._then);
+
+  final _GoogleSignin _self;
+  final $Res Function(_GoogleSignin) _then;
+
+/// Create a copy of LoginEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? onDismissLoadingToast = null,}) {
+  return _then(_GoogleSignin(
+null == onDismissLoadingToast ? _self.onDismissLoadingToast : onDismissLoadingToast // ignore: cast_nullable_to_non_nullable
+as void Function(),
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _AppleSignin implements LoginEvent {
+  const _AppleSignin(this.onDismissLoadingToast);
+  
+
+@override final  void Function() onDismissLoadingToast;
+
+/// Create a copy of LoginEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppleSigninCopyWith<_AppleSignin> get copyWith => __$AppleSigninCopyWithImpl<_AppleSignin>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppleSignin&&(identical(other.onDismissLoadingToast, onDismissLoadingToast) || other.onDismissLoadingToast == onDismissLoadingToast));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,onDismissLoadingToast);
+
+@override
+String toString() {
+  return 'LoginEvent.appleSignin(onDismissLoadingToast: $onDismissLoadingToast)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppleSigninCopyWith<$Res> implements $LoginEventCopyWith<$Res> {
+  factory _$AppleSigninCopyWith(_AppleSignin value, $Res Function(_AppleSignin) _then) = __$AppleSigninCopyWithImpl;
+@override @useResult
+$Res call({
+ void Function() onDismissLoadingToast
+});
+
+
+
+
+}
+/// @nodoc
+class __$AppleSigninCopyWithImpl<$Res>
+    implements _$AppleSigninCopyWith<$Res> {
+  __$AppleSigninCopyWithImpl(this._self, this._then);
+
+  final _AppleSignin _self;
+  final $Res Function(_AppleSignin) _then;
+
+/// Create a copy of LoginEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? onDismissLoadingToast = null,}) {
+  return _then(_AppleSignin(
+null == onDismissLoadingToast ? _self.onDismissLoadingToast : onDismissLoadingToast // ignore: cast_nullable_to_non_nullable
+as void Function(),
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetAppleData implements LoginEvent {
+  const _GetAppleData(this.onDismissLoadingToast);
+  
+
+@override final  void Function() onDismissLoadingToast;
+
+/// Create a copy of LoginEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetAppleDataCopyWith<_GetAppleData> get copyWith => __$GetAppleDataCopyWithImpl<_GetAppleData>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetAppleData&&(identical(other.onDismissLoadingToast, onDismissLoadingToast) || other.onDismissLoadingToast == onDismissLoadingToast));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,onDismissLoadingToast);
+
+@override
+String toString() {
+  return 'LoginEvent.getAppleData(onDismissLoadingToast: $onDismissLoadingToast)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetAppleDataCopyWith<$Res> implements $LoginEventCopyWith<$Res> {
+  factory _$GetAppleDataCopyWith(_GetAppleData value, $Res Function(_GetAppleData) _then) = __$GetAppleDataCopyWithImpl;
+@override @useResult
+$Res call({
+ void Function() onDismissLoadingToast
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetAppleDataCopyWithImpl<$Res>
+    implements _$GetAppleDataCopyWith<$Res> {
+  __$GetAppleDataCopyWithImpl(this._self, this._then);
+
+  final _GetAppleData _self;
+  final $Res Function(_GetAppleData) _then;
+
+/// Create a copy of LoginEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? onDismissLoadingToast = null,}) {
+  return _then(_GetAppleData(
+null == onDismissLoadingToast ? _self.onDismissLoadingToast : onDismissLoadingToast // ignore: cast_nullable_to_non_nullable
+as void Function(),
+  ));
+}
+
+
+}
 
 /// @nodoc
 
 
 class _CheckUserExistance implements LoginEvent {
-  const _CheckUserExistance();
+  const _CheckUserExistance(this.onDismissLoadingToast);
   
 
+@override final  void Function() onDismissLoadingToast;
 
-
+/// Create a copy of LoginEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CheckUserExistanceCopyWith<_CheckUserExistance> get copyWith => __$CheckUserExistanceCopyWithImpl<_CheckUserExistance>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckUserExistance);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckUserExistance&&(identical(other.onDismissLoadingToast, onDismissLoadingToast) || other.onDismissLoadingToast == onDismissLoadingToast));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,onDismissLoadingToast);
 
 @override
 String toString() {
-  return 'LoginEvent.checkUserExistance()';
+  return 'LoginEvent.checkUserExistance(onDismissLoadingToast: $onDismissLoadingToast)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class _$CheckUserExistanceCopyWith<$Res> implements $LoginEventCopyWith<$Res> {
+  factory _$CheckUserExistanceCopyWith(_CheckUserExistance value, $Res Function(_CheckUserExistance) _then) = __$CheckUserExistanceCopyWithImpl;
+@override @useResult
+$Res call({
+ void Function() onDismissLoadingToast
+});
 
 
+
+
+}
+/// @nodoc
+class __$CheckUserExistanceCopyWithImpl<$Res>
+    implements _$CheckUserExistanceCopyWith<$Res> {
+  __$CheckUserExistanceCopyWithImpl(this._self, this._then);
+
+  final _CheckUserExistance _self;
+  final $Res Function(_CheckUserExistance) _then;
+
+/// Create a copy of LoginEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? onDismissLoadingToast = null,}) {
+  return _then(_CheckUserExistance(
+null == onDismissLoadingToast ? _self.onDismissLoadingToast : onDismissLoadingToast // ignore: cast_nullable_to_non_nullable
+as void Function(),
+  ));
+}
+
+
+}
 
 /// @nodoc
 mixin _$LoginState {
@@ -554,14 +791,15 @@ extension LoginProccessStatePatterns on LoginProccessState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Idle value)?  idle,TResult Function( _Loading value)?  loading,TResult Function( _Success value)?  success,TResult Function( _Error value)?  error,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Idle value)?  idle,TResult Function( _Loading value)?  loading,TResult Function( _Success value)?  success,TResult Function( _Error value)?  error,TResult Function( _AppleDataReceived value)?  appleDataReceived,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Idle() when idle != null:
 return idle(_that);case _Loading() when loading != null:
 return loading(_that);case _Success() when success != null:
 return success(_that);case _Error() when error != null:
-return error(_that);case _:
+return error(_that);case _AppleDataReceived() when appleDataReceived != null:
+return appleDataReceived(_that);case _:
   return orElse();
 
 }
@@ -579,14 +817,15 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Idle value)  idle,required TResult Function( _Loading value)  loading,required TResult Function( _Success value)  success,required TResult Function( _Error value)  error,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Idle value)  idle,required TResult Function( _Loading value)  loading,required TResult Function( _Success value)  success,required TResult Function( _Error value)  error,required TResult Function( _AppleDataReceived value)  appleDataReceived,}){
 final _that = this;
 switch (_that) {
 case _Idle():
 return idle(_that);case _Loading():
 return loading(_that);case _Success():
 return success(_that);case _Error():
-return error(_that);case _:
+return error(_that);case _AppleDataReceived():
+return appleDataReceived(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -603,14 +842,15 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Idle value)?  idle,TResult? Function( _Loading value)?  loading,TResult? Function( _Success value)?  success,TResult? Function( _Error value)?  error,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Idle value)?  idle,TResult? Function( _Loading value)?  loading,TResult? Function( _Success value)?  success,TResult? Function( _Error value)?  error,TResult? Function( _AppleDataReceived value)?  appleDataReceived,}){
 final _that = this;
 switch (_that) {
 case _Idle() when idle != null:
 return idle(_that);case _Loading() when loading != null:
 return loading(_that);case _Success() when success != null:
 return success(_that);case _Error() when error != null:
-return error(_that);case _:
+return error(_that);case _AppleDataReceived() when appleDataReceived != null:
+return appleDataReceived(_that);case _:
   return null;
 
 }
@@ -627,13 +867,14 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  idle,TResult Function()?  loading,TResult Function( bool hasAccount)?  success,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  idle,TResult Function()?  loading,TResult Function( bool hasAccount)?  success,TResult Function( String message)?  error,TResult Function( Map<String, String?> appleData)?  appleDataReceived,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Idle() when idle != null:
 return idle();case _Loading() when loading != null:
 return loading();case _Success() when success != null:
 return success(_that.hasAccount);case _Error() when error != null:
-return error(_that.message);case _:
+return error(_that.message);case _AppleDataReceived() when appleDataReceived != null:
+return appleDataReceived(_that.appleData);case _:
   return orElse();
 
 }
@@ -651,13 +892,14 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  idle,required TResult Function()  loading,required TResult Function( bool hasAccount)  success,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  idle,required TResult Function()  loading,required TResult Function( bool hasAccount)  success,required TResult Function( String message)  error,required TResult Function( Map<String, String?> appleData)  appleDataReceived,}) {final _that = this;
 switch (_that) {
 case _Idle():
 return idle();case _Loading():
 return loading();case _Success():
 return success(_that.hasAccount);case _Error():
-return error(_that.message);case _:
+return error(_that.message);case _AppleDataReceived():
+return appleDataReceived(_that.appleData);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -674,13 +916,14 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  idle,TResult? Function()?  loading,TResult? Function( bool hasAccount)?  success,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  idle,TResult? Function()?  loading,TResult? Function( bool hasAccount)?  success,TResult? Function( String message)?  error,TResult? Function( Map<String, String?> appleData)?  appleDataReceived,}) {final _that = this;
 switch (_that) {
 case _Idle() when idle != null:
 return idle();case _Loading() when loading != null:
 return loading();case _Success() when success != null:
 return success(_that.hasAccount);case _Error() when error != null:
-return error(_that.message);case _:
+return error(_that.message);case _AppleDataReceived() when appleDataReceived != null:
+return appleDataReceived(_that.appleData);case _:
   return null;
 
 }
@@ -878,6 +1121,78 @@ class __$ErrorCopyWithImpl<$Res>
   return _then(_Error(
 null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _AppleDataReceived implements LoginProccessState {
+  const _AppleDataReceived(final  Map<String, String?> appleData): _appleData = appleData;
+  
+
+ final  Map<String, String?> _appleData;
+ Map<String, String?> get appleData {
+  if (_appleData is EqualUnmodifiableMapView) return _appleData;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_appleData);
+}
+
+
+/// Create a copy of LoginProccessState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppleDataReceivedCopyWith<_AppleDataReceived> get copyWith => __$AppleDataReceivedCopyWithImpl<_AppleDataReceived>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppleDataReceived&&const DeepCollectionEquality().equals(other._appleData, _appleData));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_appleData));
+
+@override
+String toString() {
+  return 'LoginProccessState.appleDataReceived(appleData: $appleData)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppleDataReceivedCopyWith<$Res> implements $LoginProccessStateCopyWith<$Res> {
+  factory _$AppleDataReceivedCopyWith(_AppleDataReceived value, $Res Function(_AppleDataReceived) _then) = __$AppleDataReceivedCopyWithImpl;
+@useResult
+$Res call({
+ Map<String, String?> appleData
+});
+
+
+
+
+}
+/// @nodoc
+class __$AppleDataReceivedCopyWithImpl<$Res>
+    implements _$AppleDataReceivedCopyWith<$Res> {
+  __$AppleDataReceivedCopyWithImpl(this._self, this._then);
+
+  final _AppleDataReceived _self;
+  final $Res Function(_AppleDataReceived) _then;
+
+/// Create a copy of LoginProccessState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? appleData = null,}) {
+  return _then(_AppleDataReceived(
+null == appleData ? _self._appleData : appleData // ignore: cast_nullable_to_non_nullable
+as Map<String, String?>,
   ));
 }
 
